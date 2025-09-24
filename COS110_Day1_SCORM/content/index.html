@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swift Tuition's Guide to COS 110 - Day 1: Setup, Core Concepts & Introduction to Pointers</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/additional-styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="../assets/js/scorm-api-2004.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Mobile Menu Toggle -->
+        <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle navigation menu">
+            <span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span>
+        </button>
+
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <button class="sidebar-close" id="sidebarClose" aria-label="Close navigation menu"><span>×</span></button>
+            <div class="nav-brand">
+                <img src="https://ezycourse.b-cdn.net/4009/cmfq4efvr0496dp9nbr9nfago.png" alt="Swift Tuition" />
+                <div>
+                    <h1 style="color: var(--accent-secondary); margin: 0;">Swift Tuition</h1>
+                    <p style="font-size: 0.75rem; color: var(--text-light); margin: 0; opacity: 0.9;">COS 110</p>
+                    <p style="font-size: 0.7rem; color: var(--text-light); margin: 0; opacity: 0.7;">10-Day Recap Programme</p>
+                </div>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-label">Overall Progress</div>
+                <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width: 0%"></div></div>
+                <div class="progress-label" id="progress-text">0% Complete</div>
+            </div>
+
+            <nav>
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="#introduction" class="nav-link active" data-section="introduction">Introduction</a></li>
+                    <li class="nav-item"><a href="#project-structure" class="nav-link" data-section="project-structure">Project Structure</a></li>
+                    <li class="nav-item"><a href="#compilation" class="nav-link" data-section="compilation">Compilation & Linking</a></li>
+                    <li class="nav-item"><a href="#headers" class="nav-link" data-section="headers">Header Files</a></li>
+                    <li class="nav-item"><a href="#makefiles" class="nav-link" data-section="makefiles">Makefiles</a></li>
+                    <li class="nav-item"><a href="#pointers-intro" class="nav-link" data-section="pointers-intro">Introduction to Pointers</a></li>
+                    <li class="nav-item"><a href="#memory" class="nav-link" data-section="memory">Memory & Addresses</a></li>
+                    <li class="nav-item"><a href="#pointer-operations" class="nav-link" data-section="pointer-operations">Pointer Operations</a></li>
+                    <li class="nav-item"><a href="#null-pointers" class="nav-link" data-section="null-pointers">Null Pointers</a></li>
+                    <li class="nav-item nav-separator"><a href="quiz.html" class="nav-link nav-external">📝 Quiz</a></li>
+                    <li class="nav-item"><a href="projects.html" class="nav-link nav-external">Projects</a></li>
+                    <li class="nav-item"><a href="resources.html" class="nav-link nav-external">📚 Resources</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-footer">
+                <p>Contact: <strong>admin@swifttuition.co.za</strong></p>
+                <p>WhatsApp: <strong>+27 73 499 6948</strong></p>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="content-container">
+
+                <!-- Introduction Section -->
+                <section id="introduction" class="content-section active">
+                    <div class="section-header">
+                        <h1>Day 1: Setup, Core Concepts & Introduction to Pointers</h1>
+                        <p class="section-subtitle">Building a solid foundation in C++ project structure and understanding memory addresses</p>
+                    </div>
+
+                    <div class="content-block">
+                        <h2>Welcome to COS 110's 10-Day Recap Programme</h2>
+                        <p><strong>Good day, good people.</strong> My premium students may have seen me at this point iterate through these same concepts so many times by now - I promise this is the last time😭😭</p>
+
+                        <p>But seriously, we're starting (almost) from scratch. Whether you've heard me talk about pointers before or you're seeing this for the first time, we're building everything from the ground up. No assumptions, no shortcuts - just solid, comprehensive understanding.</p>
+
+                        <h3>What We're Covering Today</h3>
+                        <p>For now, we won't be focusing so much on writing code so much as we'll be focusing on understanding HOW and WHY C++ works the way it does. We're covering:</p>
+
+                        <ul>
+                            <li><strong>Project Structure:</strong> Why we organize code into multiple files</li>
+                            <li><strong>The Compilation Process:</strong> From source code to executable</li>
+                            <li><strong>Header Files:</strong> Separating interface from implementation</li>
+                            <li><strong>Makefiles:</strong> Automating our build process</li>
+                            <li><strong>Memory Fundamentals:</strong> How your computer stores data</li>
+                            <li><strong>Pointers:</strong> The foundation of everything advanced in C++</li>
+                        </ul>
+
+                        <div class="swift-note">
+                            <h4>💡 Swift Note: Why Start Here?</h4>
+                            <p>Many students jump straight into writing code without understanding <em>how</em> their programs work under the hood. Today, we're building the mental model that will make everything else make sense.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Project Structure Section -->
+                <section id="project-structure" class="content-section">
+                    <div class="section-header">
+                        <h2>Part A: Project Organization & The Build Process</h2>
+                        <p class="section-subtitle">Why multiple files matter and how to organize your code properly</p>
+                    </div>
+
+                    <div class="content-block">
+                        <h3>Why Multiple Files Matter</h3>
+                        <p>Here's a simple question: Why don't we just put ALL our code in one giant file?</p>
+
+                        <p>I'm going to show you exactly what happens when your program grows, with real examples.</p>
+
+                        <h4>Example 1: A Simple Start</h4>
+                        <p>When you first learn C++, your programs look like this:</p>
+
+                        <div class="code-block">
+                            <pre><code class="language-cpp">// hello.cpp - Your very first program
+#include &lt;iostream&gt;
+
+int main() {
+    std::cout &lt;&lt; "Hello, World!" &lt;&lt; std::endl;
+    return 0;
+}
+
+// This file is 7 lines long. Easy to understand!</code></pre>
+                        </div>
+
+                        <p>This is fine. 7 lines is manageable. But what happens when you add more features?</p>
+
+                        <h4>Example 2: Adding a Calculator</h4>
+                        <p>Now you want to add calculator functions:</p>
+
+                        <div class="code-block">
+                            <pre><code class="language-cpp">// calculator.cpp - Getting bigger...
+#include &lt;iostream&gt;
+
+// Calculator functions
+int add(int a, int b) {
+    return a + b;
+}
+
+int subtract(int a, int b) {
+    return a - b;
+}
+
+int multiply(int a, int b) {
+    return a * b;
+}
+
+double divide(double a, double b) {
+    if (b == 0) {
+        std::cout &lt;&lt; "Error: Cannot divide by zero!" &lt;&lt; std::endl;
+        return 0;
+    }
+    return a / b;
+}
+
+int main() {
+    std::cout &lt;&lt; "Calculator Program" &lt;&lt; std::endl;
+
+    int x = 10, y = 5;
+
+    std::cout &lt;&lt; x &lt;&lt; " + " &lt;&lt; y &lt;&lt; " = " &lt;&lt; add(x, y) &lt;&lt; std::endl;
+    std::cout &lt;&lt; x &lt;&lt; " - " &lt;&lt; y &lt;&lt; " = " &lt;&lt; subtract(x, y) &lt;&lt; std::endl;
+    std::cout &lt;&lt; x &lt;&lt; " * " &lt;&lt; y &lt;&lt; " = " &lt;&lt; multiply(x, y) &lt;&lt; std::endl;
+    std::cout &lt;&lt; x &lt;&lt; " / " &lt;&lt; y &lt;&lt; " = " &lt;&lt; divide(x, y) &lt;&lt; std::endl;
+
+    return 0;
+}
+
+// This file is now 35 lines long. Still manageable, but growing.</code></pre>
+                        </div>
+
+                        <p>Still okay, but now it's getting longer. What if you want to add string utilities?</p>
+
+                        <h4>Example 3: Adding String Functions</h4>
+                        <p>Now you add string manipulation functions:</p>
+
+                        <div class="code-block">
+                            <pre><code class="language-cpp">// calculator_and_strings.cpp - Getting unwieldy...
+#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;cctype&gt;
+
+// Calculator functions
+int add(int a, int b) {
+    return a + b;
+}
+
+int subtract(int a, int b) {
+    return a - b;
+}
+
+int multiply(int a, int b) {
+    return a * b;
+}
+
+double divide(double a, double b) {
+    if (b == 0) {
+        std::cout &lt;&lt; "Error: Cannot divide by zero!" &lt;&lt; std::endl;
+        return 0;
+    }
+    return a / b;
+}
+
+// String functions
+std::string toUpperCase(std::string str) {
+    for (int i = 0; i &lt; str.length(); i++) {
+        str[i] = std::toupper(str[i]);
+    }
+    return str;
+}
+
+std::string toLowerCase(std::string str) {
+    for (int i = 0; i &lt; str.length(); i++) {
+        str[i] = std::tolower(str[i]);
+    }
+    return str;
+}
+
+int countVowels(const std::string&amp; str) {
+    int count = 0;
+    for (int i = 0; i &lt; str.length(); i++) {
+        char c = std::tolower(str[i]);
+        if (c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u') {
+            count++;
+        }
+    }
+    return count;
+}
+
+bool isPalindrome(const std::string&amp; str) {
+    std::string cleaned = toLowerCase(str);
+    int len = cleaned.length();
+    for (int i = 0; i &lt; len / 2; i++) {
+        if (cleaned[i] != cleaned[len - 1 - i]) {
+            return false;
+        }
+    }
+    return true;
+}
+
+int main() {
+    std::cout &lt;&lt; "Calculator and String Utilities" &lt;&lt; std::endl;
+
+    // Calculator demo
+    int x = 10, y = 5;
+    std::cout &lt;&lt; "\n--- Calculator ---" &lt;&lt; std::endl;
+    std::cout &lt;&lt; x &lt;&lt; " + " &lt;&lt; y &lt;&lt; " = " &lt;&lt; add(x, y) &lt;&lt; std::endl;
+    std::cout &lt;&lt; x &lt;&lt; " - " &lt;&lt; y &lt;&lt; " = " &lt;&lt; subtract(x, y) &lt;&lt; std::endl;
+    std::cout &lt;&lt; x &lt;&lt; " * " &lt;&lt; y &lt;&lt; " = " &lt;&lt; multiply(x, y) &lt;&lt; std::endl;
+    std::cout &lt;&lt; x &lt;&lt; " / " &lt;&lt; y &lt;&lt; " = " &lt;&lt; divide(x, y) &lt;&lt; std::endl;
+
+    // String demo
+    std::string text = "Hello World";
+    std::cout &lt;&lt; "\n--- String Utilities ---" &lt;&lt; std::endl;
+    std::cout &lt;&lt; "Original: " &lt;&lt; text &lt;&lt; std::endl;
+    std::cout &lt;&lt; "Uppercase: " &lt;&lt; toUpperCase(text) &lt;&lt; std::endl;
+    std::cout &lt;&lt; "Lowercase: " &lt;&lt; toLowerCase(text) &lt;&lt; std::endl;
+    std::cout &lt;&lt; "Vowel count: " &lt;&lt; countVowels(text) &lt;&lt; std::endl;
+    std::cout &lt;&lt; "Is palindrome: " &lt;&lt; (isPalindrome(text) ? "Yes" : "No") &lt;&lt; std::endl;
+
+    return 0;
+}
+
+// This file is now 85 lines long! It's getting hard to navigate.</code></pre>
+                        </div>
+
+                        <p>Notice what's happening? The file is getting longer and longer. And we've only added basic calculator and string functions!</p>
+
+                        <h4>Example 4: The Nightmare Scenario</h4>
+                        <p>Imagine if you keep adding features. Here's what a real program might look like after a few months of development:</p>
+
+                        <div class="code-block">
+                            <pre><code class="language-cpp">// monster_program.cpp - // Don't do this!
+#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+#include &lt;fstream&gt;
+#include &lt;cctype&gt;
+#include &lt;cmath&gt;
+#include &lt;algorithm&gt;
+#include &lt;iomanip&gt;
+// ... 20 more includes
+
+// Global constants (50 lines)
+const int MAX_STUDENTS = 1000;
+const int MAX_COURSES = 50;
+const double PI = 3.14159265359;
+const double E = 2.71828182846;
+const int SCREEN_WIDTH = 80;
+const int SCREEN_HEIGHT = 24;
+// ... 44 more constants
+
+// Calculator functions (100 lines)
+int add(int a, int b) { return a + b; }
+int subtract(int a, int b) { return a - b; }
+int multiply(int a, int b) { return a * b; }
+double divide(double a, double b) { /* implementation */ }
+double power(double base, double exp) { /* implementation */ }
+double squareRoot(double n) { /* implementation */ }
+double factorial(int n) { /* implementation */ }
+// ... 93 more lines of calculator functions
+
+// String utilities (150 lines)
+std::string toUpperCase(std::string str) { /* implementation */ }
+std::string toLowerCase(std::string str) { /* implementation */ }
+std::string trim(std::string str) { /* implementation */ }
+std::string reverse(std::string str) { /* implementation */ }
+bool startsWith(const std::string&amp; str, const std::string&amp; prefix) { /* implementation */ }
+bool endsWith(const std::string&amp; str, const std::string&amp; suffix) { /* implementation */ }
+std::vector&lt;std::string&gt; split(const std::string&amp; str, char delimiter) { /* implementation */ }
+// ... 143 more lines of string functions
+
+// Array utilities (200 lines)
+void printArray(int arr[], int size) { /* implementation */ }
+void sortArray(int arr[], int size) { /* implementation */ }
+int searchArray(int arr[], int size, int target) { /* implementation */ }
+void reverseArray(int arr[], int size) { /* implementation */ }
+int findMax(int arr[], int size) { /* implementation */ }
+int findMin(int arr[], int size) { /* implementation */ }
+double calculateAverage(int arr[], int size) { /* implementation */ }
+// ... 193 more lines of array functions
+
+// File I/O functions (300 lines)
+bool readFile(const std::string&amp; filename, std::vector&lt;std::string&gt;&amp; lines) { /* implementation */ }
+bool writeFile(const std::string&amp; filename, const std::vector&lt;std::string&gt;&amp; lines) { /* implementation */ }
+bool appendToFile(const std::string&amp; filename, const std::string&amp; content) { /* implementation */ }
+bool fileExists(const std::string&amp; filename) { /* implementation */ }
+long getFileSize(const std::string&amp; filename) { /* implementation */ }
+// ... 295 more lines of file functions
+
+// Graphics/Display functions (250 lines)
+void clearScreen() { /* implementation */ }
+void gotoxy(int x, int y) { /* implementation */ }
+void drawBox(int x, int y, int width, int height) { /* implementation */ }
+void drawLine(int x1, int y1, int x2, int y2) { /* implementation */ }
+// ... 246 more lines of graphics functions
+
+// Game logic (400 lines)
+struct Player { /* definition */ };
+struct Enemy { /* definition */ };
+struct Weapon { /* definition */ };
+void initializeGame() { /* implementation */ }
+void updatePlayer(Player&amp; player) { /* implementation */ }
+void updateEnemies(std::vector&lt;Enemy&gt;&amp; enemies) { /* implementation */ }
+void checkCollisions() { /* implementation */ }
+void renderGame() { /* implementation */ }
+// ... 393 more lines of game logic
+
+// Main program (500 lines)
+int main() {
+    // Initialize everything
+    initializeGame();
+
+    // Game loop
+    bool gameRunning = true;
+    while (gameRunning) {
+        // Handle input
+        // Update game state
+        // Render graphics
+        // Check win/lose conditions
+        // ... 490 more lines of main program logic
+    }
+
+    return 0;
+}
+
+// TOTAL: 1,950 lines in ONE file!</code></pre>
+                        </div>
+
+                        <div class="swift-quiz">
+                            <h4>💭 Swift Quiz</h4>
+                            <p>Imagine you're working on the 1,950-line file above. You need to fix a bug in the calculator's divide function. What problems will you face?</p>
+                            <div class="swift-quiz-answer">
+                                <h5>💡 Answer:</h5>
+                                <p><strong>You'll face these nightmare scenarios:</strong></p>
+                                <ol>
+                                    <li><strong>Finding the function is like finding a needle in a haystack</strong> - You'll have to scroll through 1,950 lines looking for the divide function. Even with Ctrl+F, there might be multiple functions with "divide" in the name.</li>
+                                    <li><strong>Compilation takes forever</strong> - Every time you make a tiny change, the compiler has to process all 1,950 lines, even if you only changed one line.</li>
+                                    <li><strong>No one else can work on the file</strong> - If your teammate wants to work on the string functions while you work on the calculator, you'll have Git merge conflicts constantly.</li>
+                                    <li><strong>Testing is impossible</strong> - How do you test just the calculator functions? You'd have to run the entire program including the game and graphics just to test basic math.</li>
+                                    <li><strong>Code reuse is impossible</strong> - Want to use your calculator functions in another project? You'd have to copy-paste them and hunt through 1,950 lines to find all related code.</li>
+                                    <li><strong>Your editor becomes slow</strong> - Many editors struggle with very large files. Syntax highlighting, autocomplete, and find-replace become sluggish.</li>
+                                    <li><strong>Debugging is a nightmare</strong> - When the debugger shows you a line number, good luck remembering what part of the program that is!</li>
+                                </ol>
+                            </div>
+                        </div>
+
+                        <h4>The Solution: Split Everything Into Separate Files</h4>
+                        <p>Instead of one giant file, we organize code like this:</p>
+
+                        <div class="code-block">
+                            <pre><code>my_project/
+├── src/                    # Source files (.cpp files)
+│   ├── main.cpp            # Main program logic (50 lines)
+│   ├── calculator.cpp      # Calculator implementations (100 lines)
+│   ├── string_utils.cpp    # String utility implementations (150 lines)
+│   ├── array_utils.cpp     # Array utility implementations (200 lines)
+│   ├── file_io.cpp         # File I/O implementations (300 lines)
+│   ├── graphics.cpp        # Graphics implementations (250 lines)
+│   └── game_logic.cpp      # Game logic implementations (400 lines)
+├── include/                # Header files (.h files)
+│   ├── calculator.h        # Calculator function declarations
+│   ├── string_utils.h      # String utility function declarations
+│   ├── array_utils.h       # Array utility function declarations
+│   ├── file_io.h           # File I/O function declarations
+│   ├── graphics.h          # Graphics function declarations
+│   └── game_logic.h        # Game logic function declarations
+├── constants/
+│   └── game_constants.h    # All global constants (50 lines)
+└── Makefile                # Build automation</code></pre>
+                        </div>
+
+                        <h4>Example 5: How the Split Files Look</h4>
+                        <p>Now instead of one 1,950-line monster, you have manageable files:</p>
+
+                        <div class="code-comparison">
+                            <div class="code-before">
+                                <h5>calculator.h</h5>
+                                <div class="code-block">
+                                    <pre><code class="language-cpp">#ifndef CALCULATOR_H
+#define CALCULATOR_H
+
+// Basic arithmetic
+int add(int a, int b);
+int subtract(int a, int b);
+int multiply(int a, int b);
+double divide(double a, double b);
+
+// Advanced math
+double power(double base, double exp);
+double squareRoot(double n);
+double factorial(int n);
+
+#endif</code></pre>
+                                </div>
+                            </div>
+                            <div class="code-after">
+                                <h5>calculator.cpp</h5>
+                                <div class="code-block">
+                                    <pre><code class="language-cpp">#include "calculator.h"
+#include &lt;iostream&gt;
+#include &lt;cmath&gt;
+
+int add(int a, int b) {
+    return a + b;
+}
+
+int subtract(int a, int b) {
+    return a - b;
+}
+
+int multiply(int a, int b) {
+    return a * b;
+}
+
+double divide(double a, double b) {
+    if (b == 0) {
+        std::cout &lt;&lt; "Error: Division by zero!" &lt;&lt; std::endl;
+        return 0.0;
+    }
+    return a / b;
+}
+
+// ... rest of calculator functions</code></pre>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h4>Why This Is So Much Better</h4>
+                        <p>Now when you need to fix that divide function:</p>
+
+                        <ol>
+                            <li><strong>Easy to find</strong> - Open calculator.cpp. It's only 100 lines and contains only calculator functions.</li>
+                            <li><strong>Fast compilation</strong> - Only calculator.cpp needs to be recompiled when you change it.</li>
+                            <li><strong>Team-friendly</strong> - You work on calculator.cpp while your teammate works on graphics.cpp. No conflicts!</li>
+                            <li><strong>Easy testing</strong> - Write a simple test program that only includes calculator.h and tests math functions.</li>
+                            <li><strong>Reusable</strong> - Copy calculator.h and calculator.cpp to any other project.</li>
+                            <li><strong>Editor stays fast</strong> - Your editor only loads small, focused files.</li>
+                            <li><strong>Debugging is clear</strong> - When debugger says "calculator.cpp line 25", you know exactly where that is.</li>
+                        </ol>
+
+                        <div class="swift-note">
+                            <h4>💡 Swift Note: File Organization Principles</h4>
+                            <p>Each file should have a <strong>single, clear purpose</strong>. If you can't describe what a file does in one sentence, it's probably doing too much and should be split up.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Compilation Section -->
+                <section id="compilation" class="content-section">
+                    <div class="section-header">
+                        <h2>The Compilation Process: From Code to Executable</h2>
+                        <p class="section-subtitle">Understanding how your C++ code becomes a running program</p>
+                    </div>
+
+                    <div class="content-block">
+                        <h3>The Journey from .cpp to .exe</h3>
+                        <p>When you write C++ code, your computer can't run it directly. Your code needs to be translated first. Look at exactly what happens:</p>
+
+                        <div class="process-diagram">
+                            <div class="process-step">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <h4>Preprocessing</h4>
+                                    <p>Handles #include directives, expands macros</p>
+                                    <code>.cpp → .i</code>
+                                </div>
+                            </div>
+                            <div class="process-arrow">↓</div>
+                            <div class="process-step">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <h4>Compilation</h4>
+                                    <p>Translates C++ code to assembly language</p>
+                                    <code>.i → .s</code>
+                                </div>
+                            </div>
+                            <div class="process-arrow">↓</div>
+                            <div class="process-step">
+                                <div class="step-number">3</div>
+                                <div class="step-content">
+                                    <h4>Assembly</h4>
+                                    <p>Converts assembly to machine code</p>
+                                    <code>.s → .o</code>
+                                </div>
+                            </div>
+                            <div class="process-arrow">↓</div>
+                            <div class="process-step">
+                                <div class="step-number">4</div>
+                                <div class="step-content">
+                                    <h4>Linking</h4>
+                                    <p>Combines object files into executable</p>
+                                    <code>.o → .exe</code>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h4>Step 1: Preprocessing</h4>
+                        <p>The preprocessor handles all the lines starting with <code>#</code>:</p>
+
+                        <div class="code-comparison">
+                            <div class="code-before">
+                                <h5>Before preprocessing</h5>
+                                <div class="code-block">
+                                    <pre><code class="language-cpp">#include &lt;iostream&gt;
+#define MAX_SIZE 100
+
+int main() {
+    std::cout &lt;&lt; "Max size is: " &lt;&lt; MAX_SIZE &lt;&lt; std::endl;
+    return 0;
+}</code></pre>
+                                </div>
+                            </div>
+                            <div class="code-after">
+                                <h5>After preprocessing (simplified)</h5>
+                                <div class="code-block">
+                                    <pre><code class="language-cpp">// Contents of &lt;iostream&gt; (thousands of lines) inserted here
+namespace std {
+    // ... iostream implementations
+}
+
+int main() {
+    std::cout &lt;&lt; "Max size is: " &lt;&lt; 100 &lt;&lt; std::endl;
+    return 0;
+}</code></pre>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p><strong>What happens:</strong></p>
+                        <ul>
+                            <li><code>#include</code> directives copy-paste entire files</li>
+                            <li><code>#define</code> macros are replaced with their values</li>
+                            <li>Comments are removed</li>
+                            <li>Creates a <code>.i</code> file (intermediate file)</li>
+                        </ul>
+
+                        <h4>Step 2: Compilation</h4>
+                        <p>The compiler translates C++ code to assembly language:</p>
+
+                        <div class="code-comparison">
+                            <div class="code-before">
+                                <h5>Your C++ code</h5>
+                                <div class="code-block">
+                                    <pre><code class="language-cpp">int add(int a, int b) {
+    return a + b;
+}</code></pre>
+                                </div>
+                            </div>
+                            <div class="code-after">
+                                <h5>Generated assembly (x86-64)</h5>
+                                <div class="code-block">
+                                    <pre><code class="language-asm">add:
+    push    rbp
+    mov     rbp, rsp
+    mov     DWORD PTR [rbp-4], edi
+    mov     DWORD PTR [rbp-8], esi
+    mov     edx, DWORD PTR [rbp-4]
+    mov     eax, DWORD PTR [rbp-8]
+    add     eax, edx
+    pop     rbp
+    ret</code></pre>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p><strong>What happens:</strong></p>
+                        <ul>
+                            <li>C++ code becomes assembly instructions</li>
+                            <li>Creates a <code>.s</code> file (assembly source)</li>
+                        </ul>
+
+                        <h4>Step 3: Assembly</h4>
+                        <p>The assembler converts assembly to machine code:</p>
+
+                        <div class="code-comparison">
+                            <div class="code-before">
+                                <h5>Assembly</h5>
+                                <div class="code-block">
+                                    <pre><code class="language-asm">add:
+    push    rbp
+    mov     rbp, rsp
+    ; ... more instructions</code></pre>
+                                </div>
+                            </div>
+                            <div class="code-after">
+                                <h5>Machine code (binary)</h5>
+                                <div class="code-block">
+                                    <pre><code>01010101
+01001000 10001001 11100101
+01001000 10001001 01110100
+; ... more binary</code></pre>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p><strong>What happens:</strong></p>
+                        <ul>
+                            <li>Assembly instructions become binary machine code</li>
+                            <li>Creates a <code>.o</code> file (object file)</li>
+                        </ul>
+
+                        <h4>Step 4: Linking</h4>
+                        <p>The linker combines all object files and resolves references:</p>
+
+                        <div class="code-block">
+                            <pre><code>calculator.o + main.o + system_libraries = executable</code></pre>
+                        </div>
+
+                        <p><strong>What the linker does:</strong></p>
+                        <ul>
+                            <li>Combines all object files</li>
+                            <li>Resolves function calls between files</li>
+                            <li>Links in system libraries</li>
+                            <li>Creates the final executable</li>
+                        </ul>
+
+                        <h4>Seeing It In Action</h4>
+                        <p>Watch the compilation process in the commands below:</p>
+
+                        <div class="code-block">
+                            <pre><code class="language-bash"># Step by step compilation
+g++ -E main.cpp -o main.i          # Preprocessing only
+g++ -S main.i -o main.s             # Compilation to assembly
+g++ -c main.s -o main.o             # Assembly to object code
+g++ main.o -o main                  # Linking to executable
+
+# Or all at once
+g++ main.cpp -o main</code></pre>
+                        </div>
+
+                        <div class="swift-note">
+                            <h4>💡 Swift Note: Why This Matters</h4>
+                            <p>Understanding this process helps you debug compilation errors and understand why certain programming practices (like header files) exist.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Header Files Section -->
+                <section id="headers" class="content-section">
+                    <div class="section-header">
+                        <h2>Header Files: The Interface Contract</h2>
+                        <p class="section-subtitle">Separating interface from implementation</p>
+                    </div>
+
+                    <div class="content-block">
+                        <h3>Why Separate Interface from Implementation?</h3>
+                        <p>Header files are like a <strong>contract</strong> or <strong>menu</strong> - they tell you what functions are available without showing you how they're implemented.</p>
+
+                        <p>Think of a restaurant:</p>
+                        <ul>
+                            <li><strong>Menu (Header file):</strong> Shows what dishes are available, prices, descriptions</li>
+                            <li><strong>Kitchen (Implementation file):</strong> Shows HOW the dishes are actually made</li>
+                        </ul>
+
+                        <p>You don't need to know how the chef makes the food to order it. Similarly, you don't need to know HOW a function is implemented to USE it.</p>
+
+                        <h4>Real Example: Calculator Module</h4>
+
+                        <div class="code-comparison">
+                            <div class="code-before">
+                                <h5>calculator.h (The Interface/Contract)</h5>
+                                <div class="code-block">
+                                    <pre><code class="language-cpp">#ifndef CALCULATOR_H
+#define CALCULATOR_H
+
+// Function declarations - telling the world what functions exist
+int add(int a, int b);
+int subtract(int a, int b);
+int multiply(int a, int b);
+double divide(double a, double b);
+
+// Advanced operations
+int power(int base, int exponent);
+double squareRoot(double number);
+
+// Input validation
+bool isValidNumber(const char* str);
+bool isZero(double number);
+
+#endif // CALCULATOR_H</code></pre>
+                                </div>
+                            </div>
+                            <div class="code-after">
+                                <h5>calculator.cpp (The Implementation/Kitchen)</h5>
+                                <div class="code-block">
+                                    <pre><code class="language-cpp">#include "calculator.h"
+#include &lt;cmath&gt;
+#include &lt;cstring&gt;
+
+// Now we implement each function
+int add(int a, int b) {
+    return a + b;
+}
+
+int subtract(int a, int b) {
+    return a - b;
+}
+
+double divide(double a, double b) {
+    // Include error checking
+    if (isZero(b)) {
+        std::cerr &lt;&lt; "Error: Division by zero!" &lt;&lt; std::endl;
+        return 0.0;
+    }
+    return a / b;
+}
+
+bool isZero(double number) {
+    const double EPSILON = 0.0001;
+    return (number &gt; -EPSILON && number &lt; EPSILON);
+}</code></pre>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h4>Header Guards: Preventing Multiple Inclusions</h4>
+                        <p>What happens if a header gets included multiple times?</p>
+
+                        <div class="code-comparison">
+                            <div class="code-before">
+                                <h5>Without header guards - BAD!</h5>
+                                <div class="code-block">
+                                    <pre><code class="language-cpp">// calculator.h
+int add(int a, int b);
+int add(int a, int b); // ERROR: Redefinition!</code></pre>
+                                </div>
+                            </div>
+                            <div class="code-after">
+                                <h5>With header guards - GOOD!</h5>
+                                <div class="code-block">
+                                    <pre><code class="language-cpp">#ifndef CALCULATOR_H    // If CALCULATOR_H is not defined
+#define CALCULATOR_H    // Define CALCULATOR_H
+
+// All your declarations here
+int add(int a, int b);
+
+#endif // End the #ifndef</code></pre>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p><strong>How it works:</strong></p>
+                        <ol>
+                            <li>First inclusion: <code>CALCULATOR_H</code> is not defined, so content is included</li>
+                            <li>Second inclusion: <code>CALCULATOR_H</code> is already defined, so content is skipped</li>
+                        </ol>
+
+                        <div class="swift-note">
+                            <h4>💡 Swift Note: Alternative Method</h4>
+                            <p>Modern compilers support a simpler approach: <code>#pragma once</code> at the top of your header file. This does the same thing as header guards but is shorter.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Makefiles Section -->
+                <section id="makefiles" class="content-section">
+                    <div class="section-header">
+                        <h2>Makefiles: Automating the Build Process</h2>
+                        <p class="section-subtitle">Never type long compilation commands again</p>
+                    </div>
+
+                    <div class="content-block">
+                        <h3>Why Use Makefiles?</h3>
+                        <p>Imagine having to type this every time you want to compile:</p>
+
+                        <div class="code-block">
+                            <pre><code class="language-bash">g++ -std=c++98 -Wall -Wextra -pedantic -g -c calculator.cpp -o calculator.o
+g++ -std=c++98 -Wall -Wextra -pedantic -g -c string_utils.cpp -o string_utils.o
+g++ -std=c++98 -Wall -Wextra -pedantic -g -c main.cpp -o main.o
+g++ calculator.o string_utils.o main.o -o my_program</code></pre>
+                        </div>
+
+                        <p>That's tedious and error-prone. Makefiles automate this process.</p>
+
+                        <h4>Basic Makefile Structure</h4>
+                        <div class="code-block">
+                            <pre><code class="language-makefile"># Variables for easy maintenance
+CXX = g++
+CXXFLAGS = -std=c++98 -Wall -Wextra -pedantic -g
+TARGET = my_program
+SOURCES = main.cpp calculator.cpp string_utils.cpp
+OBJECTS = $(SOURCES:.cpp=.o)
+
+# Default target - runs when you type 'make'
+all: $(TARGET)
+
+# Rule to create the final executable
+$(TARGET): $(OBJECTS)
+	$(CXX) $(OBJECTS) -o $(TARGET)
+	@echo "Build complete: $(TARGET)"
+
+# Rule to create object files
+%.o: %.cpp
+	$(CXX) $(CXXFLAGS) -c $&lt; -o $@
+
+# Utility targets
+clean:
+	rm -f $(OBJECTS) $(TARGET)
+	@echo "Clean complete"
+
+rebuild: clean all
+
+# Declare phony targets (targets that don't create files)
+.PHONY: all clean rebuild</code></pre>
+                        </div>
+
+                        <h4>Using the Makefile</h4>
+                        <div class="code-block">
+                            <pre><code class="language-bash">make                    # Build the program
+make clean             # Clean up generated files
+make rebuild           # Clean and build</code></pre>
+                        </div>
+
+                        <div class="swift-note">
+                            <h4>💡 Swift Note: Makefile Rules</h4>
+                            <ul>
+                                <li>Use TABS for indentation in commands, not spaces</li>
+                                <li>The format is: <code>target: dependencies</code></li>
+                                <li>Commands are executed when target is older than dependencies</li>
+                                <li>Makefiles use timestamps to determine what needs rebuilding</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+                <!-- Part B: Memory and Pointers Introduction -->
+                <section id="pointers-intro" class="content-section">
+                    <div class="section-header">
+                        <h2>Part B: Memory and Pointers - The Complete Guide</h2>
+                        <p class="section-subtitle">Understanding how your computer stores data and what pointers really are</p>
+                    </div>
+
+                    <div class="content-block">
+                        <h3>Understanding Computer Memory</h3>
+                        <p>Before we dive into pointers, you need to understand how your computer stores data. We'll build this understanding step by step.</p>
+
+                        <h4>The Memory Apartment Building</h4>
+                        <p>Think of memory like a giant apartment building:</p>
+
+                        <div class="memory-analogy">
+                            <div class="code-block">
+                                <pre><code>Memory Apartment Building
+┌─────────────────────────┐
+│ Apt 1001: [    42    ] │ ← int age = 42;
+├─────────────────────────┤
+│ Apt 1002: [    25    ] │ ← int score = 25;
+├─────────────────────────┤
+│ Apt 1003: [   3.14   ] │ ← double pi = 3.14;
+├─────────────────────────┤
+│ Apt 1004: [    'A'   ] │ ← char grade = 'A';
+├─────────────────────────┤
+│ Apt 1005: [  empty   ] │ ← Available space
+└─────────────────────────┘</code></pre>
+                            </div>
+                        </div>
+
+                        <p><strong>Key concepts:</strong></p>
+                        <ul>
+                            <li><strong>Each apartment = One memory location</strong></li>
+                            <li><strong>Apartment number = Memory address</strong></li>
+                            <li><strong>Resident = The data stored there</strong></li>
+                            <li><strong>Mailbox label = Variable name</strong></li>
+                        </ul>
+
+                        <div class="swift-quiz">
+                            <h4>💭 Swift Quiz</h4>
+                            <p>If variables are like apartments with mailboxes, what do you think a pointer might be?</p>
+                            <div class="swift-quiz-answer">
+                                <h5>💡 Answer:</h5>
+                                <p><strong>A pointer is like a piece of paper with an apartment address written on it.</strong></p>
+                                <ul>
+                                    <li>The pointer doesn't contain the resident (data) itself</li>
+                                    <li>It contains the apartment number (memory address) where the resident lives</li>
+                                    <li>You can use this address to find and visit the apartment</li>
+                                    <li>Multiple people can have copies of the same address</li>
+                                    <li>If the apartment becomes empty, the address still exists but points to nothing useful</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Memory Addresses Section -->
+                <section id="memory" class="content-section">
+                    <div class="section-header">
+                        <h2>Memory Addresses in C++</h2>
+                        <p class="section-subtitle">Every variable has a location</p>
+                    </div>
+
+                    <div class="content-block">
+                        <h3>Understanding Memory Addresses</h3>
+                        <p>Every variable has an address. Look at this in action:</p>
+
+                        <div class="code-block">
+                            <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    // Create some variables
+    int age = 25;
+    double height = 5.9;
+    char grade = 'A';
+
+    // Print values
+    cout &lt;&lt; "Values:" &lt;&lt; endl;
+    cout &lt;&lt; "age = " &lt;&lt; age &lt;&lt; endl;
+    cout &lt;&lt; "height = " &lt;&lt; height &lt;&lt; endl;
+    cout &lt;&lt; "grade = " &lt;&lt; grade &lt;&lt; endl;
+
+    cout &lt;&lt; "\nAddresses:" &lt;&lt; endl;
+    cout &lt;&lt; "address of age = " &lt;&lt; &amp;age &lt;&lt; endl;
+    cout &lt;&lt; "address of height = " &lt;&lt; &amp;height &lt;&lt; endl;
+    cout &lt;&lt; "address of grade = " &lt;&lt; (void*)&amp;grade &lt;&lt; endl;
+
+    return 0;
+}</code></pre>
+                        </div>
+
+                        <p><strong>Output might look like:</strong></p>
+                        <div class="code-block">
+                            <pre><code>Values:
+age = 25
+height = 5.9
+grade = A
+
+Addresses:
+address of age = 0x7fff5fbff6ac
+address of height = 0x7fff5fbff6a4
+address of grade = 0x7fff5fbff6a3</code></pre>
+                        </div>
+
+                        <p>The <code>&amp;</code> operator (address-of operator) gives you the memory address where a variable lives.</p>
+
+                        <div class="swift-note">
+                            <h4>💡 Swift Note: Address Format</h4>
+                            <p>Memory addresses are shown in hexadecimal (base 16) format, which is why they look like 0x7fff5fbff6ac. Don't worry about the exact format - just understand that each variable has a unique address.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Pointer Operations Section -->
+                <section id="pointer-operations" class="content-section">
+                    <div class="section-header">
+                        <h2>What Are Pointers?</h2>
+                        <p class="section-subtitle">Variables that store memory addresses</p>
+                    </div>
+
+                    <div class="content-block">
+                        <h3>Basic Pointer Concept</h3>
+                        <p>A pointer is simply a variable that stores the memory address of another variable.</p>
+
+                        <div class="code-block">
+                            <pre><code class="language-cpp">int age = 25;        // Regular variable: stores a value
+int* agePtr = &amp;age;  // Pointer variable: stores an address</code></pre>
+                        </div>
+
+                        <p>Think of it like this:</p>
+                        <ul>
+                            <li><code>age</code> is like a house with the number 25 written inside</li>
+                            <li><code>agePtr</code> is like a piece of paper with the house's address written on it</li>
+                        </ul>
+
+                        <h4>Pointer Declaration and Initialization</h4>
+                        <div class="code-comparison">
+                            <div class="code-before">
+                                <h5>WRONG WAY - Dangerous!</h5>
+                                <div class="code-block">
+                                    <pre><code class="language-cpp">int* ptr;        // Uninitialized - contains random address!
+*ptr = 42;       // CRASH! Writing to random memory</code></pre>
+                                </div>
+                            </div>
+                            <div class="code-after">
+                                <h5>RIGHT WAY - Safe!</h5>
+                                <div class="code-block">
+                                    <pre><code class="language-cpp">int value = 42;
+int* ptr = &amp;value;  // Points to value
+
+// Or initialize to NULL (C++98 style)
+int* nullPtr = NULL;    // Safe: doesn't point anywhere</code></pre>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h4>The Dereference Operator (*)</h4>
+                        <p>To access the value that a pointer points to, use the dereference operator <code>*</code>:</p>
+
+                        <div class="code-block">
+                            <pre><code class="language-cpp">int number = 100;
+int* ptr = &amp;number;
+
+cout &lt;&lt; "Value of number: " &lt;&lt; number &lt;&lt; endl;        // 100
+cout &lt;&lt; "Address of number: " &lt;&lt; &amp;number &lt;&lt; endl;     // 0x7fff...
+cout &lt;&lt; "Value of ptr: " &lt;&lt; ptr &lt;&lt; endl;              // 0x7fff... (same as &amp;number)
+cout &lt;&lt; "Value pointed to by ptr: " &lt;&lt; *ptr &lt;&lt; endl;  // 100</code></pre>
+                        </div>
+
+                        <h4>Complete Pointer Example</h4>
+                        <div class="code-block">
+                            <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    // Create a regular variable
+    int score = 85;
+
+    cout &lt;&lt; "=== Before Pointer ===" &lt;&lt; endl;
+    cout &lt;&lt; "score = " &lt;&lt; score &lt;&lt; endl;
+    cout &lt;&lt; "address of score = " &lt;&lt; &amp;score &lt;&lt; endl;
+
+    // Create a pointer to score
+    int* scorePtr = &amp;score;
+
+    cout &lt;&lt; "\n=== After Creating Pointer ===" &lt;&lt; endl;
+    cout &lt;&lt; "scorePtr stores address: " &lt;&lt; scorePtr &lt;&lt; endl;
+    cout &lt;&lt; "Value at that address: " &lt;&lt; *scorePtr &lt;&lt; endl;
+    cout &lt;&lt; "Are they the same? " &lt;&lt; (scorePtr == &amp;score ? "YES" : "NO") &lt;&lt; endl;
+
+    // Modify the value through the pointer
+    *scorePtr = 95;
+
+    cout &lt;&lt; "\n=== After Modifying Through Pointer ===" &lt;&lt; endl;
+    cout &lt;&lt; "score = " &lt;&lt; score &lt;&lt; endl;           // 95!
+    cout &lt;&lt; "*scorePtr = " &lt;&lt; *scorePtr &lt;&lt; endl;   // 95!
+    cout &lt;&lt; "Same variable, accessed two ways!" &lt;&lt; endl;
+
+    return 0;
+}</code></pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- NULL Pointers Section -->
+                <section id="null-pointers" class="content-section">
+                    <div class="section-header">
+                        <h2>Pointer Safety and NULL Pointers</h2>
+                        <p class="section-subtitle">How to avoid crashes and write safe code</p>
+                    </div>
+
+                    <div class="content-block">
+                        <h3>Why Pointer Safety Matters</h3>
+                        <p>Pointers are powerful but dangerous. Here's how to use them safely:</p>
+
+                        <div class="code-comparison">
+                            <div class="code-before">
+                                <h5>NEVER do this</h5>
+                                <div class="code-block">
+                                    <pre><code class="language-cpp">int* dangerousPtr;      // Uninitialized!
+*dangerousPtr = 42;     // CRASH! Writing to random memory</code></pre>
+                                </div>
+                            </div>
+                            <div class="code-after">
+                                <h5>ALWAYS do this</h5>
+                                <div class="code-block">
+                                    <pre><code class="language-cpp">int* safePtr = NULL;    // Initialized to NULL
+
+// Check before using
+if (safePtr != NULL) {
+    *safePtr = 42;      // Safe to use
+} else {
+    cout &lt;&lt; "Pointer is NULL!" &lt;&lt; endl;
+}</code></pre>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h4>Practical Pointer Safety</h4>
+                        <div class="code-block">
+                            <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+void demonstratePointerSafety() {
+    int* ptr = NULL;     // Always initialize
+
+    cout &lt;&lt; "ptr value: " &lt;&lt; ptr &lt;&lt; endl;
+
+    // Safe dereferencing
+    if (ptr != NULL) {
+        cout &lt;&lt; "Pointer is valid, value: " &lt;&lt; *ptr &lt;&lt; endl;
+    } else {
+        cout &lt;&lt; "Pointer is NULL - cannot dereference safely" &lt;&lt; endl;
+    }
+
+    // Make it point to something
+    int value = 500;
+    ptr = &amp;value;
+
+    cout &lt;&lt; "\nAfter pointing to 'value':" &lt;&lt; endl;
+    if (ptr != NULL) {
+        cout &lt;&lt; "Pointer is now valid, value: " &lt;&lt; *ptr &lt;&lt; endl;
+    }
+}</code></pre>
+                        </div>
+
+                        <h4>Common Pointer Mistakes</h4>
+                        <div class="content-block">
+                            <h5>1. Uninitialized Pointers</h5>
+                            <div class="code-block">
+                                <pre><code class="language-cpp">int* ptr;           // BAD: Where does this point?
+*ptr = 5;           // CRASH: Writing to random memory</code></pre>
+                            </div>
+
+                            <h5>2. Dangling Pointers</h5>
+                            <div class="code-block">
+                                <pre><code class="language-cpp">int* ptr = new int(5);
+delete ptr;         // Memory is freed
+*ptr = 10;          // BAD: Using freed memory</code></pre>
+                            </div>
+
+                            <h5>3. NULL Pointer Dereferencing</h5>
+                            <div class="code-block">
+                                <pre><code class="language-cpp">int* ptr = NULL;
+*ptr = 42;          // CRASH: Dereferencing NULL</code></pre>
+                            </div>
+                        </div>
+
+                        <div class="swift-note">
+                            <h4>💡 Swift Note: Golden Rules</h4>
+                            <ul>
+                                <li><strong>Always initialize pointers</strong> (preferably to NULL)</li>
+                                <li><strong>Check for NULL before dereferencing</strong></li>
+                                <li><strong>Never return addresses of local variables</strong></li>
+                                <li><strong>Set pointers to NULL after freeing memory</strong></li>
+                            </ul>
+                        </div>
+
+                        <h4>Practice Problems</h4>
+                        <p>Work through these problems (solutions provided):</p>
+
+                        <ol>
+                            <li>Write a function that swaps two integers using pointers</li>
+                            <li>Create a function that finds the maximum value in an array and returns a pointer to it</li>
+                            <li>Implement a safe pointer dereferencing function that checks for NULL</li>
+                        </ol>
+
+                        <details>
+                            <summary>Click to reveal solutions</summary>
+
+                            <h5>Solution 1: Swap function</h5>
+                            <div class="code-block">
+                                <pre><code class="language-cpp">void swap(int* a, int* b) {
+    if (a == NULL || b == NULL) return;  // Safety check
+
+    int temp = *a;
+    *a = *b;
+    *b = temp;
+}
+
+// Usage:
+int x = 10, y = 20;
+swap(&amp;x, &amp;y);  // Now x=20, y=10</code></pre>
+                            </div>
+
+                            <h5>Solution 2: Find maximum</h5>
+                            <div class="code-block">
+                                <pre><code class="language-cpp">int* findMax(int arr[], int size) {
+    if (size &lt;= 0 || arr == NULL) return NULL;
+
+    int* maxPtr = &amp;arr[0];  // Pointer to first element
+
+    for (int i = 1; i &lt; size; i++) {
+        if (arr[i] &gt; *maxPtr) {
+            maxPtr = &amp;arr[i];  // Update pointer to new max
+        }
+    }
+
+    return maxPtr;
+}</code></pre>
+                            </div>
+
+                            <h5>Solution 3: Safe dereferencing</h5>
+                            <div class="code-block">
+                                <pre><code class="language-cpp">bool safeGetValue(int* ptr, int&amp; result) {
+    if (ptr == NULL) {
+        return false;  // Indicate failure
+    }
+
+    result = *ptr;
+    return true;  // Indicate success
+}
+
+// Usage:
+int* ptr = &amp;someValue;
+int value;
+if (safeGetValue(ptr, value)) {
+    cout &lt;&lt; "Value: " &lt;&lt; value &lt;&lt; endl;
+} else {
+    cout &lt;&lt; "Pointer was NULL!" &lt;&lt; endl;
+}</code></pre>
+                            </div>
+                        </details>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+    <script src="../assets/js/swift-quiz.js"></script>
+    <script src="../assets/js/app.js"></script>
+</body>
+</html>

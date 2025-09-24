@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 1 Projects - Swift Tuition COS 110</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/additional-styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="../assets/js/scorm-api-2004.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Mobile Menu Toggle -->
+        <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle navigation menu">
+            <span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span>
+        </button>
+
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <button class="sidebar-close" id="sidebarClose" aria-label="Close navigation menu"><span>×</span></button>
+            <div class="nav-brand">
+                <img src="https://ezycourse.b-cdn.net/4009/cmfq4efvr0496dp9nbr9nfago.png" alt="Swift Tuition" />
+                <div>
+                    <h1 style="color: var(--accent-secondary); margin: 0;">Swift Tuition</h1>
+                    <p style="font-size: 0.75rem; color: var(--text-light); margin: 0; opacity: 0.9;">COS 110</p>
+                    <p style="font-size: 0.7rem; color: var(--text-light); margin: 0; opacity: 0.7;">Day 1 Projects</p>
+                </div>
+            </div>
+
+            <nav>
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="index.html" class="nav-link nav-external">📖 Learning Content</a></li>
+                    <li class="nav-item"><a href="quiz.html" class="nav-link nav-external">📝 Quiz</a></li>
+                    <li class="nav-item nav-separator"><a href="#project1" class="nav-link" data-section="project1">Project 1: Calculator</a></li>
+                    <li class="nav-item"><a href="#project2" class="nav-link" data-section="project2">Project 2: Multi-file</a></li>
+                    <li class="nav-item"><a href="#project3" class="nav-link" data-section="project3">Project 3: Makefile</a></li>
+                    <li class="nav-item"><a href="#project4" class="nav-link" data-section="project4">Project 4: Pointers</a></li>
+                    <li class="nav-item nav-separator"><a href="resources.html" class="nav-link nav-external">📚 Resources</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-footer">
+                <p>Contact: <strong>admin@swifttuition.co.za</strong></p>
+                <p>WhatsApp: <strong>+27 73 499 6948</strong></p>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="content-container">
+                <div class="section-header">
+                    <h1>Day 1: Hands-On Projects</h1>
+                    <p class="section-subtitle">Build your understanding through practical coding exercises</p>
+                </div>
+
+                <!-- GitHub Repository Info -->
+                <div class="swift-note">
+                    <h4>💻 GitHub Codespaces Repository</h4>
+                    <p><strong>Quick Start:</strong> <a href="https://codespaces.new/SwiftTuition/COS110-10Day-Recap" target="_blank" class="btn btn-primary">Open in Codespaces</a></p>
+                    <p><strong>Day 1 Folder:</strong> <code>/Day1/tasks/</code></p>
+                    <p><strong>📖 Important:</strong> After opening Codespaces, read the README.md file for complete setup instructions.</p>
+                    <details>
+                        <summary><strong>🖥️ Local Setup (Advanced Users)</strong></summary>
+                        <div style="margin-top: 1rem;">
+                            <h5>For Linux/WSL Users:</h5>
+                            <div class="code-block">
+                                <pre><code>git clone https://github.com/SwiftTuition/COS110-10Day-Recap.git
+cd COS110-10Day-Recap/Day1/tasks
+make
+./program_name</code></pre>
+                            </div>
+                            <h5>For Windows Users:</h5>
+                            <div class="code-block">
+                                <pre><code>git clone https://github.com/SwiftTuition/COS110-10Day-Recap.git
+cd COS110-10Day-Recap\Day1\tasks
+# Follow README.md for MinGW setup</code></pre>
+                            </div>
+                            <p><strong>Note:</strong> We assume you're familiar with Git and have a C++98 compiler installed. If not, use Codespaces instead.</p>
+                        </div>
+                    </details>
+                </div>
+
+                <!-- Project Overview -->
+                <section class="content-section active">
+                    <div class="content-block">
+                        <h2>📝 Project Overview</h2>
+                        <p>Today's projects will take you through a natural progression from simple single-file programs to proper multi-file projects with build systems.</p>
+
+                        <div class="project-progression">
+                            <div class="progression-step">
+                                <div class="step-number">1</div>
+                                <div class="step-info">
+                                    <h4>Basic Calculator</h4>
+                                    <p>Single file implementation</p>
+                                </div>
+                            </div>
+                            <div class="progression-arrow">→</div>
+                            <div class="progression-step">
+                                <div class="step-number">2</div>
+                                <div class="step-info">
+                                    <h4>Multi-file Structure</h4>
+                                    <p>Separate headers and implementation</p>
+                                </div>
+                            </div>
+                            <div class="progression-arrow">→</div>
+                            <div class="progression-step">
+                                <div class="step-number">3</div>
+                                <div class="step-info">
+                                    <h4>Build Automation</h4>
+                                    <p>Create makefiles</p>
+                                </div>
+                            </div>
+                            <div class="progression-arrow">→</div>
+                            <div class="progression-step">
+                                <div class="step-number">4</div>
+                                <div class="step-info">
+                                    <h4>Pointer Basics</h4>
+                                    <p>Address manipulation</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Project 1 -->
+                <section id="project1" class="content-section">
+                    <div class="content-block">
+                        <h2>Project 1: Basic Calculator 🧮</h2>
+
+                        <div class="project-meta">
+                            <span class="difficulty">Beginner</span>
+                            <span class="time-estimate">30-45 minutes</span>
+                            <span class="concepts">Single file, basic I/O</span>
+                        </div>
+
+                        <h3>📋 Task Description</h3>
+                        <p>Create a simple calculator that can perform basic arithmetic operations. This project focuses on getting comfortable with C++ syntax and single-file programs.</p>
+
+                        <h3>✅ Requirements</h3>
+                        <ul>
+                            <li>Create a file called <code>calculator.cpp</code></li>
+                            <li>Implement functions for: add, subtract, multiply, divide</li>
+                            <li>Include a menu system for user interaction</li>
+                            <li>Handle division by zero error</li>
+                            <li>Allow multiple calculations in one session</li>
+                        </ul>
+
+                        <h3>Expected Output</h3>
+                        <div class="code-block">
+                            <pre><code>Welcome to Swift Tuition Calculator!
+
+Menu:
+1. Addition
+2. Subtraction
+3. Multiplication
+4. Division
+5. Exit
+
+Choose operation (1-5): 1
+Enter first number: 10
+Enter second number: 5
+Result: 10 + 5 = 15
+
+Continue? (y/n): n
+Thank you for using Swift Tuition Calculator!</code></pre>
+                        </div>
+
+                        <h3>🚀 Getting Started</h3>
+                        <div class="getting-started">
+                            <ol>
+                                <li>Navigate to <code>Day1/tasks/project1_calculator/</code></li>
+                                <li>Open <code>starter.cpp</code> - this has the basic structure</li>
+                                <li>Complete the TODO sections</li>
+                                <li>Test your program thoroughly</li>
+                                <li>Submit via the instructions in <code>README.md</code></li>
+                            </ol>
+                        </div>
+
+                        <div class="swift-note">
+                            <h4>💡 Hints</h4>
+                            <ul>
+                                <li>Use functions to organize your code</li>
+                                <li>Don't forget to include proper headers</li>
+                                <li>Test edge cases like division by zero</li>
+                                <li>Consider using a do-while loop for the main menu</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Project 2 -->
+                <section id="project2" class="content-section">
+                    <div class="content-block">
+                        <h2>Project 2: Multi-file Calculator</h2>
+
+                        <div class="project-meta">
+                            <span class="difficulty">Intermediate</span>
+                            <span class="time-estimate">45-60 minutes</span>
+                            <span class="concepts">Header files, compilation</span>
+                        </div>
+
+                        <h3>📋 Task Description</h3>
+                        <p>Refactor your calculator into multiple files to understand project organization and the compilation process.</p>
+
+                        <h3>✅ Requirements</h3>
+                        <ul>
+                            <li>Create <code>calculator.h</code> with function declarations</li>
+                            <li>Create <code>calculator.cpp</code> with function implementations</li>
+                            <li>Create <code>main.cpp</code> with the main function and menu</li>
+                            <li>Include proper header guards</li>
+                            <li>Compile manually using g++ commands</li>
+                        </ul>
+
+                        <h3>File Structure</h3>
+                        <div class="code-block">
+                            <pre><code>project2_multifile/
+├── calculator.h      // Function declarations
+├── calculator.cpp    // Function implementations
+├── main.cpp         // Main program logic
+└── README.md        // Instructions</code></pre>
+                        </div>
+
+                        <h3>Compilation Steps</h3>
+                        <div class="code-block">
+                            <pre><code># Compile each .cpp file to object files
+g++ -c calculator.cpp -o calculator.o
+g++ -c main.cpp -o main.o
+
+# Link object files to create executable
+g++ calculator.o main.o -o calculator
+
+# Run the program
+./calculator</code></pre>
+                        </div>
+
+                        <div class="swift-note">
+                            <h4>Learning Goals</h4>
+                            <ul>
+                                <li>Understand header file purpose and structure</li>
+                                <li>Learn about header guards (#ifndef, #define, #endif)</li>
+                                <li>Experience the compilation and linking process</li>
+                                <li>See how changes to one file affect compilation</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Project 3 -->
+                <section id="project3" class="content-section">
+                    <div class="content-block">
+                        <h2>Project 3: Makefile Master</h2>
+
+                        <div class="project-meta">
+                            <span class="difficulty">Intermediate</span>
+                            <span class="time-estimate">30-45 minutes</span>
+                            <span class="concepts">Build automation, makefiles</span>
+                        </div>
+
+                        <h3>📋 Task Description</h3>
+                        <p>Create a makefile to automate the build process for your multi-file calculator.</p>
+
+                        <h3>✅ Requirements</h3>
+                        <ul>
+                            <li>Create a <code>Makefile</code> (no extension!)</li>
+                            <li>Include targets for: all, clean, calculator.o, main.o</li>
+                            <li>Use variables for compiler flags and files</li>
+                            <li>Implement proper dependencies</li>
+                            <li>Test with: <code>make</code>, <code>make clean</code>, <code>make all</code></li>
+                        </ul>
+
+                        <h3>📝 Starter Makefile Template</h3>
+                        <div class="code-block">
+                            <pre><code># Variables
+CXX = g++
+CXXFLAGS = -Wall -Wextra -std=c++98
+TARGET = calculator
+OBJECTS = calculator.o main.o
+
+# Default target
+all: $(TARGET)
+
+# TODO: Complete the makefile rules
+# Hint: Remember that makefiles use TABS, not spaces for indentation!</code></pre>
+                        </div>
+
+                        <div class="makefile-rules">
+                            <h3>Makefile Rules to Implement</h3>
+                            <ul>
+                                <li><strong>calculator:</strong> Links object files to create executable</li>
+                                <li><strong>calculator.o:</strong> Compiles calculator.cpp (depends on calculator.h)</li>
+                                <li><strong>main.o:</strong> Compiles main.cpp (depends on calculator.h)</li>
+                                <li><strong>clean:</strong> Removes object files and executable</li>
+                            </ul>
+                        </div>
+
+                        <div class="swift-note">
+                            <h4>⚠️ Common Makefile Gotchas</h4>
+                            <ul>
+                                <li>Use TABS for indentation in commands, not spaces</li>
+                                <li>File names are case-sensitive (Makefile, not makefile)</li>
+                                <li>Dependencies must be listed correctly</li>
+                                <li>Test thoroughly with make clean && make</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Project 4 -->
+                <section id="project4" class="content-section">
+                    <div class="content-block">
+                        <h2>Project 4: Pointer Playground 👉</h2>
+
+                        <div class="project-meta">
+                            <span class="difficulty">Beginner</span>
+                            <span class="time-estimate">45-60 minutes</span>
+                            <span class="concepts">Pointers, addresses, dereferencing</span>
+                        </div>
+
+                        <h3>📋 Task Description</h3>
+                        <p>Create a program that demonstrates pointer concepts through interactive exercises.</p>
+
+                        <h3>✅ Requirements</h3>
+                        <ul>
+                            <li>Implement a swap function using pointers</li>
+                            <li>Demonstrate address-of operator (&)</li>
+                            <li>Show pointer arithmetic basics</li>
+                            <li>Include null pointer safety checks</li>
+                            <li>Create an interactive menu for different demonstrations</li>
+                        </ul>
+
+                        <h3>Functions to Implement</h3>
+                        <div class="function-list">
+                            <div class="function-item">
+                                <h4><code>void swap(int* a, int* b)</code></h4>
+                                <p>Swaps the values of two integers using pointers</p>
+                            </div>
+                            <div class="function-item">
+                                <h4><code>void showAddresses(int& var)</code></h4>
+                                <p>Displays variable value and its memory address</p>
+                            </div>
+                            <div class="function-item">
+                                <h4><code>void pointerArithmetic(int arr[], int size)</code></h4>
+                                <p>Demonstrates pointer arithmetic with arrays</p>
+                            </div>
+                            <div class="function-item">
+                                <h4><code>void nullPointerDemo()</code></h4>
+                                <p>Shows proper null pointer handling</p>
+                            </div>
+                        </div>
+
+                        <h3>💻 Expected Interaction</h3>
+                        <div class="code-block">
+                            <pre><code>Swift Tuition Pointer Playground!
+
+1. Swap Two Numbers
+2. Show Memory Addresses
+3. Pointer Arithmetic Demo
+4. Null Pointer Safety
+5. Exit
+
+Choice: 1
+Enter two numbers: 10 20
+Before swap: a=10, b=20
+After swap: a=20, b=10
+
+Memory addresses:
+a is stored at: 0x7fff5fbff6ac
+b is stored at: 0x7fff5fbff6a8</code></pre>
+                        </div>
+
+                        <div class="swift-note">
+                            <h4>Key Concepts to Demonstrate</h4>
+                            <ul>
+                                <li>Difference between value and address</li>
+                                <li>How * and & operators work</li>
+                                <li>Why pointers are needed for swapping</li>
+                                <li>Safe pointer practices</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+
+                <!-- Submission Guidelines -->
+                <section class="content-section">
+                    <div class="content-block">
+                        <h2>📤 Submission Guidelines</h2>
+
+                        <h3>🔄 Workflow</h3>
+                        <ol>
+                            <li><strong>Clone Repository:</strong> <code>git clone [repository-url]</code></li>
+                            <li><strong>Navigate to Day 1:</strong> <code>cd Day1/tasks/</code></li>
+                            <li><strong>Work on Projects:</strong> Complete each project in its folder</li>
+                            <li><strong>Test Thoroughly:</strong> Make sure everything compiles and runs</li>
+                            <li><strong>Commit Changes:</strong> <code>git add . && git commit -m "Complete Day 1 projects"</code></li>
+                            <li><strong>Push to Your Fork:</strong> <code>git push origin main</code></li>
+                        </ol>
+
+                        <h3>✅ Submission Checklist</h3>
+                        <ul>
+                            <li>All projects compile without errors</li>
+                            <li>All projects run as expected</li>
+                            <li>Code follows C++98 standard</li>
+                            <li>Proper commenting and documentation</li>
+                            <li>README.md files completed for each project</li>
+                        </ul>
+
+                        <div class="swift-note">
+                            <h4>🏆 Grading Criteria</h4>
+                            <ul>
+                                <li><strong>Functionality (40%):</strong> Does the code work correctly?</li>
+                                <li><strong>Code Quality (30%):</strong> Clean, readable, well-organized</li>
+                                <li><strong>Understanding (20%):</strong> Comments show comprehension</li>
+                                <li><strong>Completeness (10%):</strong> All requirements met</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="../assets/js/app.js"></script>
+</body>
+</html>

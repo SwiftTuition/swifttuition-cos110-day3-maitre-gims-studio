@@ -1,0 +1,2182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swift Tuition's Guide to COS 110 - Day 2: Dynamic Memory & Advanced Pointer Operations</title>
+    <link rel="stylesheet" href="../COS110_Template/assets/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Prism.js for syntax highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+    <style>
+        .highlight-box {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+            border: 2px solid #f39c12;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+        .quiz-box {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            border: 2px solid #28a745;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+        .danger-box {
+            background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+            border: 2px solid #dc3545;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+        .memory-diagram {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 6px;
+            padding: 1rem;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+            white-space: pre;
+        }
+        .step-by-step {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-left: 4px solid #2196f3;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Mobile Menu Toggle -->
+    <button class="mobile-menu-toggle" id="mobileMenuToggle">☰</button>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <img src="https://ezycourse.b-cdn.net/4009/cmfq4efvr0496dp9nbr9nfago.png" alt="Swift Tuition">
+            <div>
+                <h2>Swift Tuition</h2>
+                <p class="subtitle">Day 2: Dynamic Memory</p>
+            </div>
+        </div>
+
+        <nav>
+            <ul class="sidebar-nav">
+                <li><a href="#objectives" class="active">📚 Learning Objectives</a></li>
+                <li><a href="#memory-basics">🧠 Memory Basics</a></li>
+                <li><a href="#basic-pointers">👉 Basic Pointers</a></li>
+                <li><a href="#dynamic-memory">⚡ Dynamic Memory</a></li>
+                <li><a href="#dynamic-arrays">📊 Dynamic Arrays</a></li>
+                <li><a href="#multidimensional">🗂️ Multi-dimensional Arrays</a></li>
+                <li><a href="#copy-concepts">📋 Shallow vs Deep Copy</a></li>
+                <li><a href="#functions-pointers">🔧 Functions & Pointers</a></li>
+                <li><a href="#tutorial-exercises">📝 Tutorial Exercises</a></li>
+                <li><a href="#practice">🎯 Practice Problems</a></li>
+                <li><a href="#summary">📃 Summary</a></li>
+                <li><a href="quiz.html">🧪 Interactive Quiz</a></li>
+                <li><a href="support.html">🆘 Support Hub</a></li>
+            </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p><strong>Contact Us:</strong></p>
+            <p>📧 admin@swifttuition.co.za</p>
+            <p>📱 +27 73 499 6948</p>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+
+            <!-- Day Header -->
+            <section class="day-header">
+                <h1>Day 2: Dynamic Memory & Advanced Pointer Operations</h1>
+                <p class="day-subtitle">Master the art of managing memory dynamically and working with advanced pointer concepts in C++</p>
+            </section>
+
+            <!-- Learning Objectives -->
+            <section class="objectives-section" id="objectives">
+                <h2>Learning Objectives</h2>
+                <div class="objectives-box">
+                    <p>By the end of this lesson, you will be able to:</p>
+                    <ul>
+                        <li>Understand the fundamental difference between stack and heap memory</li>
+                        <li>Create and manage dynamic variables and arrays using new and delete</li>
+                        <li>Work with multi-dimensional dynamic arrays</li>
+                        <li>Distinguish between shallow copy and deep copy operations</li>
+                        <li>Use pointers effectively as function parameters</li>
+                        <li>Identify and prevent common memory management errors</li>
+                        <li>Implement proper memory deallocation strategies</li>
+                        <li>Apply dynamic memory concepts to solve real programming problems</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Memory Basics -->
+            <section class="content-section" id="memory-basics">
+                <h2>Understanding Computer Memory</h2>
+
+                <div class="content-block">
+                    <h3>What is Computer Memory?</h3>
+                    <p>Computer memory consists of millions of storage locations, each with:</p>
+                    <ul>
+                        <li>A <strong>unique address</strong> (like 1004, 1008, etc.)</li>
+                        <li>Space to store <strong>one piece of data</strong> (a number, character, etc.)</li>
+                        <li>The ability to be <strong>allocated</strong> and <strong>deallocated</strong></li>
+                    </ul>
+
+                    <div class="memory-diagram">
+Memory Layout Example:
+┌─────────┬───────────────┬─────────────┐
+│ Address │   Variable    │    Value    │
+├─────────┼───────────────┼─────────────┤
+│  1000   │   int x       │     42      │
+│  1004   │   int y       │     17      │
+│  1008   │   int z       │    100      │
+│  1012   │  (unused)     │     --      │
+│  1016   │  (unused)     │     --      │
+└─────────┴───────────────┴─────────────┘
+                    </div>
+
+                    <h3>Two Types of Memory: The Stack vs The Heap</h3>
+
+                    <div class="step-by-step">
+                        <h4>The Stack</h4>
+                        <p><strong>Characteristics:</strong></p>
+                        <ul>
+                            <li><strong>Automatic management</strong> - memory is automatically allocated and freed</li>
+                            <li><strong>Fast access</strong> - very quick allocation and deallocation</li>
+                            <li><strong>Limited space</strong> - typically a few megabytes</li>
+                            <li><strong>LIFO (Last In, First Out)</strong> - variables are destroyed in reverse order</li>
+                        </ul>
+                    </div>
+
+                    <div class="step-by-step">
+                        <h4>The Heap</h4>
+                        <p><strong>Characteristics:</strong></p>
+                        <ul>
+                            <li><strong>Manual management</strong> - you control allocation and deallocation</li>
+                            <li><strong>Slower access</strong> - more overhead for allocation</li>
+                            <li><strong>Large space</strong> - limited by your computer's RAM</li>
+                            <li><strong>Flexible allocation</strong> - allocate any size at runtime</li>
+                        </ul>
+                    </div>
+
+                    <!-- Example showing stack vs heap -->
+                    <div class="code-example">
+                        <h4>Example: Stack vs Heap Memory</h4>
+                        <div class="code-block">
+                            <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+void demonstrateStackHeap() {
+    // STACK MEMORY - automatic management
+    int stackVariable = 42;        // Created on stack
+    char stackArray[5] = "Hello";  // Fixed size, created on stack
+
+    // HEAP MEMORY - manual management
+    int* heapVariable = new int(42);      // Created on heap
+    char* heapArray = new char[100];      // Variable size, created on heap
+
+    cout << "Stack variable: " << stackVariable << endl;
+    cout << "Heap variable: " << *heapVariable << endl;
+
+    // Stack variables are automatically cleaned up when function ends
+    // Heap variables MUST be manually cleaned up
+    delete heapVariable;    // Clean up single variable
+    delete[] heapArray;     // Clean up array
+}
+
+int main() {
+    demonstrateStackHeap();
+    return 0;
+}
+// At this point, all stack variables are automatically destroyed
+// But any heap variables we forgot to delete are still taking up space!</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="quiz-box">
+                        <h4>Swift Quiz: Memory Basics</h4>
+                        <p><strong>Question:</strong> If you create an array like <code>int myArray[1000000];</code> on the stack, what might happen?</p>
+                        <button class="solution-btn" onclick="toggleSolution('quiz1')">Show Answer</button>
+                        <div class="solution-content" id="quiz1" style="display: none;">
+                            <p><strong>Answer:</strong> You'll likely get a <strong>stack overflow</strong>! The stack has limited space (usually just a few megabytes). Large arrays should be created on the heap using <code>new</code>.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Basic Pointers -->
+            <section class="content-section" id="basic-pointers">
+                <h2>Understanding Pointers from Scratch</h2>
+
+                <div class="content-block">
+                    <h3>What Exactly is a Pointer?</h3>
+                    <p>A <strong>pointer</strong> is a variable that stores the memory address of another variable. It doesn't contain the data itself - it contains the location where the data is stored.</p>
+
+                    <div class="highlight-box">
+                        <h4>Key Concepts</h4>
+                        <ul>
+                            <li><strong>Variable</strong> = data stored in memory</li>
+                            <li><strong>Memory address</strong> = location of that data</li>
+                            <li><strong>Pointer variable</strong> = stores the memory address</li>
+                            <li><strong>Dereferencing</strong> = accessing the data at the address</li>
+                        </ul>
+                    </div>
+
+                    <h3>Why Do Pointers Need Types?</h3>
+                    <p>Different data types require different amounts of memory:</p>
+                    <ul>
+                        <li><strong>int*</strong> = pointer to integer (typically 4 bytes)</li>
+                        <li><strong>char*</strong> = pointer to character (1 byte)</li>
+                        <li><strong>double*</strong> = pointer to double (typically 8 bytes)</li>
+                    </ul>
+
+                    <p>The type tells the compiler <strong>how much memory</strong> to read at that address!</p>
+
+                    <!-- Basic pointer syntax -->
+                    <div class="code-example">
+                        <h4>Example: Basic Pointer Declaration and Usage</h4>
+                        <div class="code-block">
+                            <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    // Step 1: Create a normal variable (the "house")
+    int myAge = 25;
+
+    // Step 2: Create a pointer (the "address paper")
+    int* agePointer;
+
+    // Step 3: Store the address of myAge in the pointer
+    agePointer = &myAge;  // & means "address of"
+
+    // Let's see what we have:
+    cout << "Value of myAge: " << myAge << endl;
+    cout << "Address of myAge: " << &myAge << endl;
+    cout << "Value stored in agePointer: " << agePointer << endl;
+    cout << "Value pointed to by agePointer: " << *agePointer << endl;
+
+    // Step 4: Change the value through the pointer
+    *agePointer = 26;  // * means "go to the address and change what's there"
+
+    cout << "After changing through pointer:" << endl;
+    cout << "Value of myAge: " << myAge << endl;  // Changed!
+
+    return 0;
+}</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="step-by-step">
+                        <h4>Breaking Down Every Line:</h4>
+                        <ul>
+                            <li><code>int myAge = 25;</code> - Creates a variable and stores 25 in it</li>
+                            <li><code>int* agePointer;</code> - Creates a pointer that can hold addresses of int variables</li>
+                            <li><code>agePointer = &myAge;</code> - Stores the address of myAge in the pointer</li>
+                            <li><code>&myAge</code> - The <strong>address-of operator</strong> gets the memory address</li>
+                            <li><code>*agePointer</code> - The <strong>dereference operator</strong> accesses the value at that address</li>
+                        </ul>
+                    </div>
+
+                    <div class="memory-diagram">
+Memory Layout After Above Code:
+┌─────────┬───────────────┬─────────────┐
+│ Address │   Variable    │    Value    │
+├─────────┼───────────────┼─────────────┤
+│  2000   │   myAge       │     26      │
+│  2004   │  agePointer   │    2000     │ ← Points to address 2000
+└─────────┴───────────────┴─────────────┘
+                    </div>
+
+                    <div class="quiz-box">
+                        <h4>Swift Quiz: Basic Pointers</h4>
+                        <p><strong>Question:</strong> What's the difference between <code>agePointer</code> and <code>*agePointer</code>?</p>
+                        <button class="solution-btn" onclick="toggleSolution('quiz2')">Show Answer</button>
+                        <div class="solution-content" id="quiz2" style="display: none;">
+                            <ul>
+                                <li><code>agePointer</code> = The memory address stored in the pointer</li>
+                                <li><code>*agePointer</code> = The value at that memory address</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <h3>Common Pointer Mistakes for Beginners</h3>
+
+                    <div class="comparison-example">
+                        <div class="comparison-side">
+                            <h5>❌ Wrong Way</h5>
+                            <div class="code-block">
+                                <pre><code class="language-cpp">// DANGER! Using uninitialized pointer
+int* badPointer;        // Points to random address
+*badPointer = 42;       // CRASH! Writing to random memory
+
+// DANGER! Dereferencing NULL pointer
+int* nullPointer = NULL;
+*nullPointer = 42;      // CRASH! Can't write to address 0</code></pre>
+                            </div>
+                        </div>
+                        <div class="comparison-side">
+                            <h5>✅ Right Way</h5>
+                            <div class="code-block">
+                                <pre><code class="language-cpp">// SAFE! Always initialize pointers
+int myValue = 42;
+int* goodPointer = &myValue;  // Points to valid address
+*goodPointer = 100;           // Safe to use
+
+// SAFE! Check before using
+int* maybeNull = NULL;
+if (maybeNull != NULL) {      // Always check!
+    *maybeNull = 42;
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Dynamic Memory -->
+            <section class="content-section" id="dynamic-memory">
+                <h2>Dynamic Memory Management</h2>
+
+                <div class="content-block">
+                    <h3>What is Dynamic Memory?</h3>
+                    <p><strong>Dynamic memory</strong> allows you to allocate memory during program execution. Unlike stack variables with fixed lifetimes, dynamic memory gives you:</p>
+                    <ul>
+                        <li><strong>Runtime allocation</strong> - allocate memory when needed</li>
+                        <li><strong>Variable sizing</strong> - allocate exactly the amount you need</li>
+                        <li><strong>Extended lifetime</strong> - memory persists until you free it</li>
+                        <li><strong>Manual management</strong> - you control allocation and deallocation</li>
+                    </ul>
+
+                    <h3>The 'new' Operator</h3>
+                    <p>The <code>new</code> operator allocates memory on the heap:</p>
+
+                    <div class="code-example">
+                        <h4>Example: Creating Dynamic Variables</h4>
+                        <div class="code-block">
+                            <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    // Creating dynamic variables with 'new'
+
+    // Rent a room for one integer, put 42 in it
+    int* dynamicAge = new int(42);
+
+    // Rent a room for one integer, leave it empty for now
+    int* dynamicScore = new int;
+    *dynamicScore = 95;  // Put 95 in the room later
+
+    // Rent a room for one double, put 3.14159 in it
+    double* dynamicPi = new double(3.14159);
+
+    // Use the dynamic variables just like normal variables
+    cout << "Dynamic age: " << *dynamicAge << endl;
+    cout << "Dynamic score: " << *dynamicScore << endl;
+    cout << "Dynamic pi: " << *dynamicPi << endl;
+
+    // CRITICAL: Return the rented rooms when done!
+    delete dynamicAge;    // Return the age room
+    delete dynamicScore;  // Return the score room
+    delete dynamicPi;     // Return the pi room
+
+    // Good practice: Mark the addresses as invalid
+    dynamicAge = NULL;
+    dynamicScore = NULL;
+    dynamicPi = NULL;
+
+    return 0;
+}</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="step-by-step">
+                        <h4>Understanding Every Part:</h4>
+                        <ul>
+                            <li><code>new int(42)</code> = Allocate memory for an int and initialize it with 42</li>
+                            <li><code>new int</code> = Allocate memory for an int, leave uninitialized</li>
+                            <li><code>delete dynamicAge</code> = Deallocate the memory that dynamicAge points to</li>
+                            <li><code>dynamicAge = NULL</code> = Clear the pointer to prevent accidental use</li>
+                        </ul>
+                    </div>
+
+                    <h3>Memory Leaks</h3>
+                    <p>A <strong>memory leak</strong> occurs when dynamically allocated memory is not properly deallocated. This wastes system memory and can eventually cause programs to crash.</p>
+
+                    <div class="danger-box">
+                        <h4>⚠️ Memory Leak Example</h4>
+                        <div class="code-block">
+                            <pre><code class="language-cpp">void createMemoryLeak() {
+    int* leakyPointer = new int(42);  // Rent a room
+    cout << *leakyPointer << endl;    // Use the room
+    // Function ends WITHOUT calling delete!
+    // The room is still rented but we lost the room number!
+}
+
+int main() {
+    for (int i = 0; i < 1000000; i++) {
+        createMemoryLeak();  // Creates 1 million memory leaks!
+    }
+    // Your program allocated 1 million chunks of memory and lost references!
+    return 0;
+}</code></pre>
+                        </div>
+                        <p><strong>Result:</strong> Your program will eventually run out of memory and crash!</p>
+                    </div>
+
+                    <div class="comparison-example">
+                        <div class="comparison-side">
+                            <h5>❌ Memory Leak</h5>
+                            <div class="code-block">
+                                <pre><code class="language-cpp">void badFunction() {
+    int* ptr = new int(42);
+    cout << *ptr << endl;
+    // FORGOT delete ptr;
+    // Memory leaked!
+}</code></pre>
+                            </div>
+                        </div>
+                        <div class="comparison-side">
+                            <h5>✅ Proper Cleanup</h5>
+                            <div class="code-block">
+                                <pre><code class="language-cpp">void goodFunction() {
+    int* ptr = new int(42);
+    cout << *ptr << endl;
+    delete ptr;     // Always clean up!
+    ptr = NULL;     // Prevent accidents
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3>Dangling Pointers</h3>
+                    <p>A <strong>dangling pointer</strong> points to memory that has been deallocated. Using such a pointer results in undefined behavior.</p>
+
+                    <div class="code-example">
+                        <h4>Example: Creating and Avoiding Dangling Pointers</h4>
+                        <div class="code-block">
+                            <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    // Create a dynamic variable
+    int* ptr = new int(42);
+    cout << "Value: " << *ptr << endl;  // Works fine
+
+    // Delete the memory (demolish the building)
+    delete ptr;
+
+    // ptr is now a dangling pointer!
+    // It still has the address, but the memory is no longer ours
+
+    // DANGER: Using dangling pointer
+    // cout << *ptr << endl;     // UNDEFINED BEHAVIOR - Don't do this!
+    // *ptr = 100;               // UNDEFINED BEHAVIOR - Don't do this!
+
+    // SAFE: Clear the pointer
+    ptr = NULL;
+
+    // Now we can safely check before using
+    if (ptr != NULL) {
+        cout << *ptr << endl;     // This won't execute
+    } else {
+        cout << "Pointer is NULL, can't use it" << endl;
+    }
+
+    return 0;
+}</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="quiz-box">
+                        <h4>Swift Quiz: Dynamic Memory</h4>
+                        <p><strong>Question:</strong> What happens if you call <code>delete</code> on the same pointer twice?</p>
+                        <button class="solution-btn" onclick="toggleSolution('quiz3')">Show Answer</button>
+                        <div class="solution-content" id="quiz3" style="display: none;">
+                            <p><strong>Answer:</strong> <strong>Undefined behavior!</strong> This is called "double deletion" and can cause the program to crash or behave unpredictably. This is why we set pointers to NULL after deletion.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Dynamic Arrays -->
+            <section class="content-section" id="dynamic-arrays">
+                <h2>Dynamic Arrays - Flexible Storage</h2>
+
+                <div class="content-block">
+                    <h3>What Are Dynamic Arrays?</h3>
+                    <p>Dynamic arrays allow you to allocate arrays whose size is determined at runtime. Unlike static arrays, you can:</p>
+                    <ul>
+                        <li><strong>Decide the size at runtime</strong> based on user input or program logic</li>
+                        <li><strong>Create arrays of any size</strong> (limited only by available memory)</li>
+                        <li><strong>Access elements just like regular arrays</strong> (using [] or pointer arithmetic)</li>
+                    </ul>
+
+                    <h3>Creating Dynamic Arrays</h3>
+
+                    <div class="code-example">
+                        <h4>Example: Basic Dynamic Array Creation</h4>
+                        <div class="code-block">
+                            <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    // Method 1: Fixed size dynamic array
+    int* fixedArray = new int[5];  // Rent 5 rooms for integers
+
+    // Method 2: Runtime-determined size
+    cout << "How many numbers do you want to store? ";
+    int size;
+    cin >> size;
+    int* dynamicArray = new int[size];  // Size determined by user!
+
+    // Fill the arrays with values
+    cout << "Filling fixed array with squares:" << endl;
+    for (int i = 0; i < 5; i++) {
+        fixedArray[i] = i * i;  // 0, 1, 4, 9, 16
+        cout << "fixedArray[" << i << "] = " << fixedArray[i] << endl;
+    }
+
+    cout << "\nFilling dynamic array with user input:" << endl;
+    for (int i = 0; i < size; i++) {
+        cout << "Enter number " << (i + 1) << ": ";
+        cin >> dynamicArray[i];
+    }
+
+    cout << "\nYour numbers are:" << endl;
+    for (int i = 0; i < size; i++) {
+        cout << "dynamicArray[" << i << "] = " << dynamicArray[i] << endl;
+    }
+
+    // CRITICAL: Clean up the arrays
+    delete[] fixedArray;     // Note: delete[] for arrays!
+    delete[] dynamicArray;   // Not just delete!
+
+    // Good practice: Clear the pointers
+    fixedArray = NULL;
+    dynamicArray = NULL;
+
+    return 0;
+}</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="highlight-box">
+                        <h4>🔑 Key Difference: delete vs delete[]</h4>
+                        <ul>
+                            <li><code>delete ptr</code> = Use for single variables created with <code>new</code></li>
+                            <li><code>delete[] ptr</code> = Use for arrays created with <code>new[]</code></li>
+                            <li><strong>Using the wrong one</strong> = Undefined behavior (crashes or corruption)</li>
+                        </ul>
+                    </div>
+
+                    <h3>Two Ways to Access Array Elements</h3>
+
+                    <div class="code-example">
+                        <h4>Example: Array Access Methods</h4>
+                        <div class="code-block">
+                            <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    // Create a dynamic array
+    int* numbers = new int[5];
+
+    // Method 1: Array subscript notation (familiar and easy)
+    numbers[0] = 10;
+    numbers[1] = 20;
+    numbers[2] = 30;
+    numbers[3] = 40;
+    numbers[4] = 50;
+
+    cout << "Using array subscript notation:" << endl;
+    for (int i = 0; i < 5; i++) {
+        cout << "numbers[" << i << "] = " << numbers[i] << endl;
+    }
+
+    // Method 2: Pointer arithmetic (more advanced)
+    cout << "\nUsing pointer arithmetic:" << endl;
+    cout << "First element (*numbers): " << *numbers << endl;
+    cout << "Second element (*(numbers + 1)): " << *(numbers + 1) << endl;
+    cout << "Third element (*(numbers + 2)): " << *(numbers + 2) << endl;
+
+    // Both methods access the same memory!
+    cout << "\nProving they're the same:" << endl;
+    cout << "numbers[0] == *numbers? " << (numbers[0] == *numbers) << endl;
+    cout << "numbers[1] == *(numbers + 1)? " << (numbers[1] == *(numbers + 1)) << endl;
+
+    delete[] numbers;
+    numbers = NULL;
+
+    return 0;
+}</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="step-by-step">
+                        <h4>Understanding Pointer Arithmetic:</h4>
+                        <ul>
+                            <li><code>numbers</code> = Address of first element</li>
+                            <li><code>numbers + 1</code> = Address of second element (automatically adds sizeof(int))</li>
+                            <li><code>*(numbers + 1)</code> = Value at the second element</li>
+                            <li><code>numbers[1]</code> = Exactly the same as <code>*(numbers + 1)</code></li>
+                        </ul>
+                    </div>
+
+                    <h3>Arrays and Pointers Are Nearly Identical</h3>
+
+                    <div class="memory-diagram">
+For array: int* numbers = new int[5];
+
+Memory Layout:
+┌─────────┬─────────┬─────────┬─────────┬─────────┐
+│ numbers │numbers+1│numbers+2│numbers+3│numbers+4│
+│   [0]   │   [1]   │   [2]   │   [3]   │   [4]   │
+│   10    │   20    │   30    │   40    │   50    │
+│ Addr:   │ Addr:   │ Addr:   │ Addr:   │ Addr:   │
+│  1000   │  1004   │  1008   │  1012   │  1016   │
+└─────────┴─────────┴─────────┴─────────┴─────────┘
+
+Variable 'numbers' stores: 1000 (address of first element)
+                    </div>
+
+                    <div class="quiz-box">
+                        <h4>Swift Quiz: Dynamic Arrays</h4>
+                        <p><strong>Question:</strong> Why can you decide the size of a dynamic array at runtime, but not a regular array?</p>
+                        <button class="solution-btn" onclick="toggleSolution('quiz4')">Show Answer</button>
+                        <div class="solution-content" id="quiz4" style="display: none;">
+                            <p><strong>Answer:</strong> Regular arrays are created on the <strong>stack</strong>, and the compiler needs to know their size at compile time to organize memory. Dynamic arrays are created on the <strong>heap</strong>, where memory can be allocated on-demand during program execution.</p>
+                        </div>
+                    </div>
+
+                    <h3>Real-World Example: Grade Calculator</h3>
+
+                    <div class="code-example">
+                        <h4>Example: Dynamic Grade Storage and Calculation</h4>
+                        <div class="code-block">
+                            <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    // Get number of students from user
+    int numStudents;
+    cout << "How many students are in your class? ";
+    cin >> numStudents;
+
+    // Create dynamic array for grades
+    double* grades = new double[numStudents];
+
+    // Input grades
+    cout << "\nEnter grades for each student:" << endl;
+    for (int i = 0; i < numStudents; i++) {
+        cout << "Student " << (i + 1) << " grade: ";
+        cin >> grades[i];
+    }
+
+    // Calculate average
+    double sum = 0.0;
+    for (int i = 0; i < numStudents; i++) {
+        sum += grades[i];
+    }
+    double average = sum / numStudents;
+
+    // Find highest and lowest grades
+    double highest = grades[0];
+    double lowest = grades[0];
+
+    for (int i = 1; i < numStudents; i++) {
+        if (grades[i] > highest) {
+            highest = grades[i];
+        }
+        if (grades[i] < lowest) {
+            lowest = grades[i];
+        }
+    }
+
+    // Display results
+    cout << "\n=== Grade Analysis ===" << endl;
+    cout << "Number of students: " << numStudents << endl;
+    cout << "Average grade: " << average << endl;
+    cout << "Highest grade: " << highest << endl;
+    cout << "Lowest grade: " << lowest << endl;
+
+    // Clean up memory
+    delete[] grades;
+    grades = NULL;
+
+    cout << "\nGrades processed successfully!" << endl;
+
+    return 0;
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Multi-dimensional Arrays -->
+            <section class="content-section" id="multidimensional">
+                <h2>Multi-dimensional Dynamic Arrays</h2>
+
+                <div class="content-block">
+                    <h3>Understanding Multi-dimensional Arrays</h3>
+                    <p>Multi-dimensional arrays organize data in multiple dimensions:</p>
+                    <ul>
+                        <li><strong>1D array</strong> = Linear sequence of elements</li>
+                        <li><strong>2D array</strong> = Table structure with rows and columns</li>
+                        <li><strong>3D array</strong> = Multiple 2D arrays stacked together</li>
+                    </ul>
+
+                    <h3>Static vs Dynamic 2D Arrays</h3>
+
+                    <div class="step-by-step">
+                        <h4>Static 2D Array</h4>
+                        <div class="code-block">
+                            <pre><code class="language-cpp">// Static 2D array - size must be known at compile time
+int apartments[3][4];  // 3 floors, 4 rooms each
+
+// Memory layout: all rooms are adjacent (contiguous)
+// [0][0][0][1][0][2][0][3][1][0][1][1][1][2][1][3][2][0][2][1][2][2][2][3]</code></pre>
+                        </div>
+                        <p><strong>Characteristics:</strong></p>
+                        <ul>
+                            <li>All elements are <strong>contiguous</strong> in memory</li>
+                            <li>Size is <strong>fixed at compile time</strong></li>
+                            <li>Very <strong>fast access</strong> to elements</li>
+                            <li>All rows have the <strong>same number of columns</strong></li>
+                        </ul>
+                    </div>
+
+                    <div class="step-by-step">
+                        <h4>Dynamic 2D Array</h4>
+                        <div class="code-block">
+                            <pre><code class="language-cpp">// Dynamic 2D array - size determined at runtime
+int** apartments = new int*[3];  // 3 floors (array of pointers)
+for (int floor = 0; floor < 3; floor++) {
+    apartments[floor] = new int[4];  // 4 rooms per floor
+}</code></pre>
+                        </div>
+                        <p><strong>Characteristics:</strong></p>
+                        <ul>
+                            <li>Rows can be <strong>non-contiguous</strong> in memory</li>
+                            <li>Size can be <strong>determined at runtime</strong></li>
+                            <li>Slightly <strong>slower access</strong> (need to follow pointers)</li>
+                            <li>Each row can have <strong>different numbers of columns</strong></li>
+                        </ul>
+                    </div>
+
+                    <h3>Creating Dynamic 2D Arrays Step-by-Step</h3>
+
+                    <div class="code-example">
+                        <h4>Example: Building a Dynamic 2D Array</h4>
+                        <div class="code-block">
+                            <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    // Step 1: Decide the dimensions
+    int rows = 3;    // Number of floors
+    int cols = 4;    // Number of rooms per floor
+
+    cout << "Building a " << rows << "x" << cols << " apartment complex..." << endl;
+
+    // Step 2: Create the building directory (array of floor pointers)
+    int** apartments = new int*[rows];
+    cout << "✓ Created building directory" << endl;
+
+    // Step 3: Build each floor (create each row as a dynamic array)
+    for (int floor = 0; floor < rows; floor++) {
+        apartments[floor] = new int[cols];
+        cout << "✓ Built floor " << floor << " with " << cols << " rooms" << endl;
+    }
+
+    // Step 4: Fill the apartments with room numbers
+    cout << "\nAssigning room numbers..." << endl;
+    for (int floor = 0; floor < rows; floor++) {
+        for (int room = 0; room < cols; room++) {
+            // Room number = floor * 100 + room (e.g., 201 = floor 2, room 1)
+            apartments[floor][room] = floor * 100 + room;
+            cout << "Room [" << floor << "][" << room << "] = "
+                 << apartments[floor][room] << endl;
+        }
+    }
+
+    // Step 5: Display the apartment layout
+    cout << "\nApartment Layout:" << endl;
+    for (int floor = 0; floor < rows; floor++) {
+        cout << "Floor " << floor << ": ";
+        for (int room = 0; room < cols; room++) {
+            cout << apartments[floor][room] << " ";
+        }
+        cout << endl;
+    }
+
+    // Step 6: CRITICAL - Demolish the building properly!
+    cout << "\nDemolishing the building..." << endl;
+
+    // First: Demolish each floor (delete each row)
+    for (int floor = 0; floor < rows; floor++) {
+        delete[] apartments[floor];
+        cout << "✓ Demolished floor " << floor << endl;
+    }
+
+    // Then: Demolish the building directory (delete array of pointers)
+    delete[] apartments;
+    apartments = NULL;
+    cout << "✓ Demolished building directory" << endl;
+
+    cout << "Building successfully demolished!" << endl;
+
+    return 0;
+}</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="memory-diagram">
+Dynamic 2D Array Memory Layout:
+
+apartments (int**) points to:
+┌─────────┐    ┌─────────────────────────────────┐
+│ Floor 0 ├───►│ [0][0] [0][1] [0][2] [0][3]     │
+├─────────┤    ├─────────────────────────────────┤
+│ Floor 1 ├───►│ [1][0] [1][1] [1][2] [1][3]     │
+├─────────┤    ├─────────────────────────────────┤
+│ Floor 2 ├───►│ [2][0] [2][1] [2][2] [2][3]     │
+└─────────┘    └─────────────────────────────────┘
+
+Each floor is a separate array in memory!
+                    </div>
+
+                    <div class="danger-box">
+                        <h4>⚠️ Critical Deallocation Order</h4>
+                        <p>You <strong>MUST</strong> delete in reverse order of creation:</p>
+                        <ol>
+                            <li><strong>First:</strong> Delete each floor (<code>delete[] apartments[i]</code>)</li>
+                            <li><strong>Then:</strong> Delete the building directory (<code>delete[] apartments</code>)</li>
+                        </ol>
+                        <p><strong>Wrong order = Memory corruption or crashes!</strong></p>
+                    </div>
+
+                    <h3>Flexible 2D Arrays - Different Sizes per Row</h3>
+
+                    <div class="code-example">
+                        <h4>Example: Jagged Array (Different Row Sizes)</h4>
+                        <div class="code-block">
+                            <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int numRows = 4;
+
+    // Array to store the size of each row
+    int rowSizes[] = {2, 5, 3, 4};  // Different sizes!
+
+    // Create the array of row pointers
+    int** jaggedArray = new int*[numRows];
+
+    // Create each row with its specific size
+    for (int i = 0; i < numRows; i++) {
+        jaggedArray[i] = new int[rowSizes[i]];
+        cout << "Created row " << i << " with " << rowSizes[i] << " elements" << endl;
+
+        // Fill the row with values
+        for (int j = 0; j < rowSizes[i]; j++) {
+            jaggedArray[i][j] = i * 10 + j;
+        }
+    }
+
+    // Display the jagged array
+    cout << "\nJagged Array Contents:" << endl;
+    for (int i = 0; i < numRows; i++) {
+        cout << "Row " << i << ": ";
+        for (int j = 0; j < rowSizes[i]; j++) {
+            cout << jaggedArray[i][j] << " ";
+        }
+        cout << endl;
+    }
+
+    // Clean up - delete each row, then the array of pointers
+    for (int i = 0; i < numRows; i++) {
+        delete[] jaggedArray[i];
+    }
+    delete[] jaggedArray;
+    jaggedArray = NULL;
+
+    return 0;
+}</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="quiz-box">
+                        <h4>Swift Quiz: Multi-dimensional Arrays</h4>
+                        <p><strong>Question:</strong> What's the type of <code>apartments[0]</code> in our 2D array example?</p>
+                        <button class="solution-btn" onclick="toggleSolution('quiz5')">Show Answer</button>
+                        <div class="solution-content" id="quiz5" style="display: none;">
+                            <p><strong>Answer:</strong> <code>apartments[0]</code> is of type <code>int*</code> (pointer to int). It points to the first element of the first row, which is an array of integers.</p>
+                        </div>
+                    </div>
+
+                    <h3>3D Arrays and Beyond</h3>
+
+                    <div class="code-example">
+                        <h4>Example: Dynamic 3D Array (City of Buildings)</h4>
+                        <div class="code-block">
+                            <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    // A city with 2 buildings, 3 floors each, 4 rooms per floor
+    int buildings = 2;
+    int floors = 3;
+    int rooms = 4;
+
+    // Create array of building pointers
+    int*** city = new int**[buildings];
+
+    // For each building
+    for (int b = 0; b < buildings; b++) {
+        // Create array of floor pointers
+        city[b] = new int*[floors];
+
+        // For each floor
+        for (int f = 0; f < floors; f++) {
+            // Create array of rooms
+            city[b][f] = new int[rooms];
+
+            // Fill rooms with unique numbers
+            for (int r = 0; r < rooms; r++) {
+                city[b][f][r] = b * 1000 + f * 100 + r;
+                cout << "Building " << b << ", Floor " << f
+                     << ", Room " << r << " = " << city[b][f][r] << endl;
+            }
+        }
+    }
+
+    // Cleanup in reverse order!
+    for (int b = 0; b < buildings; b++) {
+        for (int f = 0; f < floors; f++) {
+            delete[] city[b][f];    // Delete room arrays
+        }
+        delete[] city[b];           // Delete floor pointer arrays
+    }
+    delete[] city;                  // Delete building pointer array
+    city = NULL;
+
+    return 0;
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Copy Concepts -->
+            <section class="content-section" id="copy-concepts">
+                <h2>Shallow Copy vs Deep Copy</h2>
+
+                <div class="content-block">
+                    <h3>Understanding Copy Concepts</h3>
+                    <p>When working with pointers, there are two fundamentally different ways to copy data:</p>
+                    <ul>
+                        <li><strong>Pointer variable</strong> = stores a memory address</li>
+                        <li><strong>Data in memory</strong> = the actual values stored at that address</li>
+                        <li><strong>Memory address</strong> = the location where data is stored</li>
+                    </ul>
+
+                    <h3>Shallow Copy</h3>
+                    <p>A <strong>shallow copy</strong> copies only the pointer (memory address), not the data itself. Both pointers end up pointing to the same memory location.</p>
+
+                    <div class="code-example">
+                        <h4>Example: Shallow Copy in Action</h4>
+                        <div class="code-block">
+                            <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    // Create original array
+    cout << "=== Creating Original Array ===" << endl;
+    int* originalMap = new int[5];
+
+    // Fill with values
+    for (int i = 0; i < 5; i++) {
+        originalMap[i] = (i + 1) * 100;  // 100, 200, 300, 400, 500
+        cout << "originalMap[" << i << "] = " << originalMap[i] << endl;
+    }
+
+    // SHALLOW COPY - just copy the address!
+    cout << "\n=== Making Shallow Copy ===" << endl;
+    int* copyMap = originalMap;  // Both pointers point to same memory!
+
+    cout << "Original map address: " << originalMap << endl;
+    cout << "Copy map address: " << copyMap << endl;
+    cout << "Are they the same address? " << (originalMap == copyMap) << endl;
+
+    // Modify data through the copy
+    cout << "\n=== Modifying Through Copy ===" << endl;
+    copyMap[0] = 999;
+    copyMap[2] = 777;
+
+    // Check original - it's changed too!
+    cout << "Original array after copy modification:" << endl;
+    for (int i = 0; i < 5; i++) {
+        cout << "originalMap[" << i << "] = " << originalMap[i] << endl;
+    }
+
+    // DANGER ZONE: Delete through one pointer
+    cout << "\n=== Deleting Memory Through Copy ===" << endl;
+    delete[] copyMap;
+    copyMap = NULL;
+
+    // originalMap is now DANGLING! Points to deleted memory
+    cout << "Original pointer still has address: " << originalMap << endl;
+    cout << "But the memory is GONE! (Don't use originalMap now)" << endl;
+
+    // DON'T DO THIS: delete[] originalMap;  // Double deletion = crash!
+    originalMap = NULL;  // Just mark as invalid
+
+    return 0;
+}</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="memory-diagram">
+Shallow Copy Memory Layout:
+
+Before copy:
+originalMap ───► ┌─────┬─────┬─────┬─────┬─────┐
+                 │ 100 │ 200 │ 300 │ 400 │ 500 │
+                 └─────┴─────┴─────┴─────┴─────┘
+
+After shallow copy:
+originalMap ───┐
+               └► ┌─────┬─────┬─────┬─────┬─────┐
+copyMap ─────────► │ 100 │ 200 │ 300 │ 400 │ 500 │
+                   └─────┴─────┴─────┴─────┴─────┘
+    Both pointers point to the SAME memory!
+                    </div>
+
+                    <h3>Deep Copy</h3>
+                    <p>A <strong>deep copy</strong> creates completely separate copies of both the pointer and the data. Each pointer points to its own independent memory location.</p>
+
+                    <div class="code-example">
+                        <h4>Example: Deep Copy Implementation</h4>
+                        <div class="code-block">
+                            <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    // Create original array
+    cout << "=== Creating Original Array ===" << endl;
+    int size = 5;
+    int* originalTreasure = new int[size];
+
+    // Fill with values
+    for (int i = 0; i < size; i++) {
+        originalTreasure[i] = (i + 1) * 100;
+        cout << "originalTreasure[" << i << "] = " << originalTreasure[i] << endl;
+    }
+
+    // DEEP COPY - create completely separate array!
+    cout << "\n=== Making Deep Copy ===" << endl;
+    int* copyTreasure = new int[size];  // Create new array
+
+    // Copy each element individually
+    for (int i = 0; i < size; i++) {
+        copyTreasure[i] = originalTreasure[i];
+    }
+
+    cout << "Original array address: " << originalTreasure << endl;
+    cout << "Copy array address: " << copyTreasure << endl;
+    cout << "Are they different addresses? " << (originalTreasure != copyTreasure) << endl;
+
+    // Verify the contents are identical
+    cout << "\n=== Verifying Deep Copy Contents ===" << endl;
+    for (int i = 0; i < size; i++) {
+        cout << "Original[" << i << "] = " << originalTreasure[i];
+        cout << ", Copy[" << i << "] = " << copyTreasure[i];
+        cout << " (Same value? " << (originalTreasure[i] == copyTreasure[i]) << ")" << endl;
+    }
+
+    // Modify copy - original stays unchanged!
+    cout << "\n=== Modifying Copy (Original Unaffected) ===" << endl;
+    copyTreasure[0] = 999;
+    copyTreasure[2] = 777;
+
+    cout << "\nAfter modifying copy:" << endl;
+    cout << "Original: ";
+    for (int i = 0; i < size; i++) {
+        cout << originalTreasure[i] << " ";
+    }
+    cout << "\nCopy:     ";
+    for (int i = 0; i < size; i++) {
+        cout << copyTreasure[i] << " ";
+    }
+    cout << endl;
+
+    // Safe cleanup - both treasures are independent
+    cout << "\n=== Safe Cleanup ===" << endl;
+    delete[] originalTreasure;
+    originalTreasure = NULL;
+    cout << "✓ Original treasure safely deleted" << endl;
+
+    delete[] copyTreasure;
+    copyTreasure = NULL;
+    cout << "✓ Copy treasure safely deleted" << endl;
+
+    return 0;
+}</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="memory-diagram">
+Deep Copy Memory Layout:
+
+After deep copy:
+originalTreasure ──► ┌─────┬─────┬─────┬─────┬─────┐
+                     │ 100 │ 200 │ 300 │ 400 │ 500 │
+                     └─────┴─────┴─────┴─────┴─────┘
+
+copyTreasure ────────► ┌─────┬─────┬─────┬─────┬─────┐
+                       │ 100 │ 200 │ 300 │ 400 │ 500 │
+                       └─────┴─────┴─────┴─────┴─────┘
+    Two separate, independent copies!
+                    </div>
+
+                    <div class="comparison-example">
+                        <div class="comparison-side">
+                            <h5>❌ Shallow Copy Problems</h5>
+                            <div class="code-block">
+                                <pre><code class="language-cpp">int* arr1 = new int[3]{1, 2, 3};
+int* arr2 = arr1;  // Shallow copy
+
+// Problem 1: Unintended sharing
+arr2[0] = 999;
+// arr1[0] is now also 999!
+
+// Problem 2: Double deletion
+delete[] arr1;
+delete[] arr2;  // CRASH!</code></pre>
+                            </div>
+                        </div>
+                        <div class="comparison-side">
+                            <h5>✅ Deep Copy Safety</h5>
+                            <div class="code-block">
+                                <pre><code class="language-cpp">int* arr1 = new int[3]{1, 2, 3};
+int* arr2 = new int[3];  // Deep copy
+for(int i = 0; i < 3; i++) {
+    arr2[i] = arr1[i];
+}
+
+// Safe: Independent modifications
+arr2[0] = 999;
+// arr1[0] is still 1
+
+// Safe: Independent cleanup
+delete[] arr1;
+delete[] arr2;  // No problem!</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="quiz-box">
+                        <h4>Swift Quiz: Copy Concepts</h4>
+                        <p><strong>Question:</strong> When would you want to use shallow copy instead of deep copy?</p>
+                        <button class="solution-btn" onclick="toggleSolution('quiz6')">Show Answer</button>
+                        <div class="solution-content" id="quiz6" style="display: none;">
+                            <p><strong>Answer:</strong> Shallow copy is useful when:</p>
+                            <ul>
+                                <li>You want multiple pointers to <strong>share the same data</strong></li>
+                                <li>The data is <strong>large</strong> and copying would be expensive</li>
+                                <li>You have a <strong>clear ownership model</strong> (only one pointer deletes)</li>
+                                <li>You're implementing <strong>reference counting</strong> or similar schemes</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <h3>Deep Copy with Nested Pointers</h3>
+                    <p>What if your array contains pointers to other data? You need <strong>recursive deep copying</strong>!</p>
+
+                    <div class="code-example">
+                        <h4>Example: Deep Copy with Pointer Array</h4>
+                        <div class="code-block">
+                            <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    // Create array of pointers to integers
+    int size = 3;
+    int** ptrArray = new int*[size];
+
+    // Each element points to a dynamic integer
+    for (int i = 0; i < size; i++) {
+        ptrArray[i] = new int(i * 10);  // 0, 10, 20
+        cout << "ptrArray[" << i << "] points to value: " << *ptrArray[i] << endl;
+    }
+
+    // SHALLOW COPY of the array (only copies pointers, not values)
+    cout << "\n=== Shallow Copy ===" << endl;
+    int** shallowCopy = new int*[size];
+    for (int i = 0; i < size; i++) {
+        shallowCopy[i] = ptrArray[i];  // Copy address, not value
+    }
+
+    // DEEP COPY of the array (copies both pointers and values)
+    cout << "\n=== Deep Copy ===" << endl;
+    int** deepCopy = new int*[size];
+    for (int i = 0; i < size; i++) {
+        deepCopy[i] = new int(*ptrArray[i]);  // Create new int with same value
+    }
+
+    // Test: Modify original
+    cout << "\n=== Modifying Original ===" << endl;
+    *ptrArray[1] = 999;
+
+    cout << "Original[1]: " << *ptrArray[1] << endl;      // 999
+    cout << "ShallowCopy[1]: " << *shallowCopy[1] << endl; // 999 (shared!)
+    cout << "DeepCopy[1]: " << *deepCopy[1] << endl;       // 10 (independent!)
+
+    // Cleanup
+    for (int i = 0; i < size; i++) {
+        delete ptrArray[i];      // Delete original values
+        delete deepCopy[i];      // Delete deep copy values
+        // Don't delete shallowCopy[i] - already deleted above!
+    }
+    delete[] ptrArray;
+    delete[] shallowCopy;  // Only delete the array, not the elements
+    delete[] deepCopy;
+
+    return 0;
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Functions and Pointers -->
+            <section class="content-section" id="functions-pointers">
+                <h2>Functions and Pointers</h2>
+
+                <div class="content-block">
+                    <h3>Understanding Parameter Passing</h3>
+                    <p>When you call a function, you can pass data in different ways:</p>
+                    <ul>
+                        <li><strong>Pass by Value</strong> - Function receives a copy of the data</li>
+                        <li><strong>Pass by Reference</strong> - Function receives direct access to the original variable</li>
+                        <li><strong>Pass by Pointer</strong> - Function receives the memory address</li>
+                    </ul>
+
+                    <h3>Method 1: Pass by Value</h3>
+                    <p>When you <strong>pass by value</strong>, the function gets a <strong>copy</strong> of your data. Changes inside the function don't affect the original.</p>
+
+                    <div class="code-example">
+                        <h4>Example: Pass by Value</h4>
+                        <div class="code-block">
+                            <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+// Function receives a COPY of the value
+void tryToChangeValue(int x) {
+    cout << "Inside function, received: " << x << endl;
+    x = 999;  // This only changes the LOCAL COPY
+    cout << "Inside function, changed to: " << x << endl;
+}
+
+int main() {
+    int myNumber = 42;
+
+    cout << "Before function call: " << myNumber << endl;
+
+    tryToChangeValue(myNumber);  // Pass a copy of myNumber
+
+    cout << "After function call: " << myNumber << endl;  // Still 42!
+
+    return 0;
+}
+
+/* Output:
+Before function call: 42
+Inside function, received: 42
+Inside function, changed to: 999
+After function call: 42
+*/</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="step-by-step">
+                        <h4>What Happens Step by Step:</h4>
+                        <ol>
+                            <li><code>myNumber</code> contains 42</li>
+                            <li>Function call <strong>copies</strong> the value 42</li>
+                            <li>Function parameter <code>x</code> gets the copy</li>
+                            <li>Function changes <code>x</code> to 999 (only the copy)</li>
+                            <li>Function ends, copy is destroyed</li>
+                            <li><code>myNumber</code> is still 42 (unchanged)</li>
+                        </ol>
+                    </div>
+
+                    <h3>Method 2: Pass by Reference</h3>
+                    <p>When you <strong>pass by reference</strong>, the function gets a <strong>direct connection</strong> to your original variable.</p>
+
+                    <div class="code-example">
+                        <h4>Example: Pass by Reference</h4>
+                        <div class="code-block">
+                            <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+// Function receives a REFERENCE to the original variable
+void changeValueByReference(int& x) {  // Notice the & symbol
+    cout << "Inside function, received: " << x << endl;
+    x = 999;  // This changes the ORIGINAL variable
+    cout << "Inside function, changed to: " << x << endl;
+}
+
+int main() {
+    int myNumber = 42;
+
+    cout << "Before function call: " << myNumber << endl;
+
+    changeValueByReference(myNumber);  // Pass reference to myNumber
+
+    cout << "After function call: " << myNumber << endl;  // Now 999!
+
+    return 0;
+}
+
+/* Output:
+Before function call: 42
+Inside function, received: 42
+Inside function, changed to: 999
+After function call: 999
+*/</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="highlight-box">
+                        <h4>🔑 Key Point: References are NOT Pointers</h4>
+                        <ul>
+                            <li><strong>Reference (&)</strong> = A nickname for an existing variable</li>
+                            <li><strong>Pointer (*)</strong> = A variable that stores an address</li>
+                            <li><strong>References</strong> cannot be reassigned or NULL</li>
+                            <li><strong>Pointers</strong> can be reassigned and can be NULL</li>
+                        </ul>
+                    </div>
+
+                    <h3>Method 3: Pass by Pointer (Value)</h3>
+                    <p>When you <strong>pass a pointer by value</strong>, you give the function a <strong>copy of the address</strong>. The function can change what's at that address, but not the address itself.</p>
+
+                    <div class="code-example">
+                        <h4>Example: Pass Pointer by Value</h4>
+                        <div class="code-block">
+                            <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+// Function receives a COPY of the pointer (the address)
+void changeValueThroughPointer(int* x) {  // x is a copy of the address
+    cout << "Inside function, pointer points to: " << *x << endl;
+    *x = 999;  // Change the value AT the address (affects original)
+    cout << "Inside function, changed value to: " << *x << endl;
+
+    // Try to change the pointer itself (won't affect original pointer)
+    int newValue = 777;
+    x = &newValue;  // This only changes the LOCAL copy of the pointer
+    cout << "Inside function, pointer now points to: " << *x << endl;
+}
+
+int main() {
+    int myNumber = 42;
+    int* myPointer = &myNumber;
+
+    cout << "Before function call:" << endl;
+    cout << "  myNumber = " << myNumber << endl;
+    cout << "  myPointer points to " << *myPointer << endl;
+    cout << "  myPointer address = " << myPointer << endl;
+
+    changeValueThroughPointer(myPointer);  // Pass copy of the address
+
+    cout << "After function call:" << endl;
+    cout << "  myNumber = " << myNumber << endl;        // Changed to 999!
+    cout << "  myPointer points to " << *myPointer << endl;  // 999
+    cout << "  myPointer address = " << myPointer << endl;   // Same address
+
+    return 0;
+}
+
+/* Output:
+Before function call:
+  myNumber = 42
+  myPointer points to 42
+  myPointer address = 0x7fff123456
+Inside function, pointer points to: 42
+Inside function, changed value to: 999
+Inside function, pointer now points to: 777
+After function call:
+  myNumber = 999
+  myPointer points to 999
+  myPointer address = 0x7fff123456
+*/</code></pre>
+                        </div>
+                    </div>
+
+                    <h3>Method 4: Pass by Pointer (Reference)</h3>
+                    <p>When you <strong>pass a pointer by reference</strong>, the function can change <strong>both the value AND the pointer itself</strong>.</p>
+
+                    <div class="code-example">
+                        <h4>Example: Pass Pointer by Reference</h4>
+                        <div class="code-block">
+                            <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+// Function receives a REFERENCE to the pointer
+void changePointerByReference(int*& x) {  // Notice int*& (reference to pointer)
+    cout << "Inside function, pointer points to: " << *x << endl;
+
+    // Change the value at the address
+    *x = 999;
+    cout << "Inside function, changed value to: " << *x << endl;
+
+    // Change the pointer itself to point somewhere else
+    delete x;  // Delete the old memory
+    x = new int(777);  // Point to new memory with value 777
+    cout << "Inside function, pointer now points to: " << *x << endl;
+}
+
+int main() {
+    int* myPointer = new int(42);  // Create dynamic variable
+
+    cout << "Before function call:" << endl;
+    cout << "  myPointer points to " << *myPointer << endl;
+    cout << "  myPointer address = " << myPointer << endl;
+
+    changePointerByReference(myPointer);  // Pass reference to the pointer
+
+    cout << "After function call:" << endl;
+    cout << "  myPointer points to " << *myPointer << endl;  // 777!
+    cout << "  myPointer address = " << myPointer << endl;   // Different address!
+
+    // Clean up the new memory
+    delete myPointer;
+    myPointer = NULL;
+
+    return 0;
+}
+
+/* Output:
+Before function call:
+  myPointer points to 42
+  myPointer address = 0x7f8b12345678
+Inside function, pointer points to: 42
+Inside function, changed value to: 999
+Inside function, pointer now points to: 777
+After function call:
+  myPointer points to 777
+  myPointer address = 0x7f8b87654321  (Different!)
+*/</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="comparison-example">
+                        <div class="comparison-side">
+                            <h5>🗺️ Pass Pointer by Value</h5>
+                            <div class="code-block">
+                                <pre><code class="language-cpp">void func(int* ptr) {
+    *ptr = 100;     // ✓ Changes original value
+    ptr = NULL;     // ✗ Doesn't affect original pointer
+}
+
+int* myPtr = new int(42);
+func(myPtr);
+// myPtr still points to same location
+// but the value there is now 100</code></pre>
+                            </div>
+                        </div>
+                        <div class="comparison-side">
+                            <h5>🏠 Pass Pointer by Reference</h5>
+                            <div class="code-block">
+                                <pre><code class="language-cpp">void func(int*& ptr) {
+    *ptr = 100;     // ✓ Changes original value
+    delete ptr;
+    ptr = new int(200); // ✓ Changes original pointer
+}
+
+int* myPtr = new int(42);
+func(myPtr);
+// myPtr now points to different location
+// with value 200</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3>Returning Pointers from Functions</h3>
+
+                    <div class="danger-box">
+                        <h4>⚠️ NEVER Return Address of Local Variable</h4>
+                        <div class="code-block">
+                            <pre><code class="language-cpp">// DANGEROUS - DON'T DO THIS!
+int* badFunction() {
+    int localVar = 42;     // Local variable on stack
+    return &localVar;      // DISASTER! Returns address of destroyed variable
+}  // localVar is destroyed here - pointer becomes dangling!</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="code-example">
+                        <h4>Example: Safe Pointer Return (Dynamic Memory)</h4>
+                        <div class="code-block">
+                            <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+// SAFE: Return pointer to dynamic memory
+int* createDynamicArray(int size) {
+    cout << "Creating array of size " << size << endl;
+
+    int* array = new int[size];  // Dynamic memory - persists after function ends
+
+    // Initialize with values
+    for (int i = 0; i < size; i++) {
+        array[i] = i * i;  // Square numbers: 0, 1, 4, 9, 16, ...
+    }
+
+    return array;  // SAFE - dynamic memory has no scope
+}
+
+// Helper function to display array
+void displayArray(int* arr, int size) {
+    cout << "Array contents: ";
+    for (int i = 0; i < size; i++) {
+        cout << arr[i] << " ";
+    }
+    cout << endl;
+}
+
+// Function to safely deallocate array
+void destroyArray(int* arr) {
+    if (arr != NULL) {
+        delete[] arr;
+        cout << "Array successfully deallocated" << endl;
+    }
+}
+
+int main() {
+    cout << "=== Dynamic Array Creation Example ===" << endl;
+
+    // Create array in one function
+    int* myArray = createDynamicArray(5);
+
+    // Use array in main function
+    displayArray(myArray, 5);
+
+    // Modify the array
+    myArray[2] = 999;
+    cout << "After modification:" << endl;
+    displayArray(myArray, 5);
+
+    // Clean up in another function
+    destroyArray(myArray);
+    myArray = NULL;
+
+    cout << "Memory management completed successfully!" << endl;
+
+    return 0;
+}
+
+/* Output:
+Creating array of size 5
+Array contents: 0 1 4 9 16
+After modification:
+Array contents: 0 1 999 9 16
+Array successfully deallocated
+Memory management completed successfully!
+*/</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="quiz-box">
+                        <h4>Swift Quiz: Functions and Pointers</h4>
+                        <p><strong>Question:</strong> Why can functions safely return pointers to dynamic memory but not to local variables?</p>
+                        <button class="solution-btn" onclick="toggleSolution('quiz7')">Show Answer</button>
+                        <div class="solution-content" id="quiz7" style="display: none;">
+                            <p><strong>Answer:</strong></p>
+                            <ul>
+                                <li><strong>Local variables</strong> are on the stack and are <strong>automatically destroyed</strong> when the function ends</li>
+                                <li><strong>Dynamic memory</strong> is on the heap and <strong>persists until manually deleted</strong></li>
+                                <li>Returning a pointer to a destroyed local variable creates a <strong>dangling pointer</strong></li>
+                                <li>Returning a pointer to dynamic memory is safe because the memory <strong>still exists</strong></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <h3>Summary Table: Parameter Passing Methods</h3>
+
+                    <div class="memory-diagram">
+Parameter Passing Summary:
+
+┌─────────────────────┬─────────────────┬─────────────────┬─────────────────┐
+│ Method              │ Syntax          │ Can Change      │ Use When        │
+│                     │                 │ Original?       │                 │
+├─────────────────────┼─────────────────┼─────────────────┼─────────────────┤
+│ Pass by Value       │ func(int x)     │ ❌ No           │ Don't need to   │
+│                     │                 │                 │ modify original │
+├─────────────────────┼─────────────────┼─────────────────┼─────────────────┤
+│ Pass by Reference   │ func(int& x)    │ ✅ Yes          │ Need to modify  │
+│                     │                 │                 │ original value  │
+├─────────────────────┼─────────────────┼─────────────────┼─────────────────┤
+│ Pass Pointer Value  │ func(int* x)    │ ✅ Value only   │ Working with    │
+│                     │                 │ ❌ Pointer no   │ dynamic memory  │
+├─────────────────────┼─────────────────┼─────────────────┼─────────────────┤
+│ Pass Pointer Ref    │ func(int*& x)   │ ✅ Both value   │ Need to change  │
+│                     │                 │ ✅ and pointer  │ what ptr points │
+└─────────────────────┴─────────────────┴─────────────────┴─────────────────┘
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tutorial Exercises -->
+            <section class="content-section" id="tutorial-exercises">
+                <h2>Tutorial Exercise Analysis</h2>
+
+                <div class="content-block">
+                    <h3>Exercise 1: Pointer Error Detection</h3>
+                    <p>Let's analyze a piece of code line by line to find all the errors. This is like being a <strong>code detective</strong>!</p>
+
+                    <div class="code-example">
+                        <h4>Code to Analyze:</h4>
+                        <div class="code-block">
+                            <pre><code class="language-cpp">1  int i, *j, **k, ***m;
+2  *j = 10;
+3  i = 3;
+4  j = &i;
+5  m = new int**[i];
+6  for (int z = 0; z < i; ++z)
+7      m[z] = new int(9);
+8  k = new int*;
+9  *k = &j;
+10 if (j != *k)
+11     j = *&**m;
+12 delete &i;
+13 delete k;
+14 for (int z = 0; z < i; ++z)
+15     delete[] m;</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="step-by-step">
+                        <h4>🔍 Line-by-Line Analysis:</h4>
+
+                        <div class="highlight-box">
+                            <h5>Line 1: <code>int i, *j, **k, ***m;</code></h5>
+                            <p><strong>Status: ✅ OK</strong></p>
+                            <p>Declares four variables:</p>
+                            <ul>
+                                <li><code>i</code> - regular integer</li>
+                                <li><code>j</code> - pointer to int</li>
+                                <li><code>k</code> - pointer to pointer to int</li>
+                                <li><code>m</code> - pointer to pointer to pointer to int</li>
+                            </ul>
+                        </div>
+
+                        <div class="danger-box">
+                            <h5>Line 2: <code>*j = 10;</code></h5>
+                            <p><strong>Status: ❌ ERROR</strong></p>
+                            <p><strong>Problem:</strong> Using uninitialized pointer <code>j</code></p>
+                            <p><strong>Explanation:</strong> <code>j</code> was declared but never given a valid address. Trying to dereference it (<code>*j</code>) accesses random memory!</p>
+                            <p><strong>Fix:</strong> Initialize <code>j</code> first: <code>j = &i;</code> then <code>*j = 10;</code></p>
+                        </div>
+
+                        <div class="highlight-box">
+                            <h5>Line 3: <code>i = 3;</code></h5>
+                            <p><strong>Status: ✅ OK</strong></p>
+                            <p>Sets the integer variable <code>i</code> to 3.</p>
+                        </div>
+
+                        <div class="highlight-box">
+                            <h5>Line 4: <code>j = &i;</code></h5>
+                            <p><strong>Status: ✅ OK</strong></p>
+                            <p>Makes <code>j</code> point to the address of <code>i</code>. Now <code>j</code> is properly initialized!</p>
+                        </div>
+
+                        <div class="highlight-box">
+                            <h5>Line 5: <code>m = new int**[i];</code></h5>
+                            <p><strong>Status: ✅ OK</strong></p>
+                            <p>Creates an array of 3 <code>int**</code> pointers (since <code>i = 3</code>). This is the first level of a 3D dynamic structure.</p>
+                        </div>
+
+                        <div class="danger-box">
+                            <h5>Lines 6-7: <code>for (int z = 0; z < i; ++z) m[z] = new int(9);</code></h5>
+                            <p><strong>Status: ❌ ERROR</strong></p>
+                            <p><strong>Problem:</strong> Type mismatch in assignment</p>
+                            <p><strong>Explanation:</strong></p>
+                            <ul>
+                                <li><code>m[z]</code> is of type <code>int**</code> (pointer to pointer to int)</li>
+                                <li><code>new int(9)</code> returns type <code>int*</code> (pointer to int)</li>
+                                <li>You can't assign <code>int*</code> to <code>int**</code>!</li>
+                            </ul>
+                            <p><strong>Fix:</strong> <code>m[z] = new int*[some_size];</code> to create second level arrays</p>
+                        </div>
+
+                        <div class="highlight-box">
+                            <h5>Line 8: <code>k = new int*;</code></h5>
+                            <p><strong>Status: ✅ OK</strong></p>
+                            <p>Creates a single <code>int*</code> on the heap and makes <code>k</code> point to it.</p>
+                        </div>
+
+                        <div class="danger-box">
+                            <h5>Line 9: <code>*k = &j;</code></h5>
+                            <p><strong>Status: ❌ ERROR</strong></p>
+                            <p><strong>Problem:</strong> Type mismatch in assignment</p>
+                            <p><strong>Explanation:</strong></p>
+                            <ul>
+                                <li><code>*k</code> is of type <code>int*</code> (the thing k points to)</li>
+                                <li><code>&j</code> is of type <code>int**</code> (address of a pointer to int)</li>
+                                <li>You can't assign <code>int**</code> to <code>int*</code>!</li>
+                            </ul>
+                            <p><strong>Fix:</strong> <code>*k = j;</code> (assign the value of j, not its address)</p>
+                        </div>
+
+                        <div class="danger-box">
+                            <h5>Line 12: <code>delete &i;</code></h5>
+                            <p><strong>Status: ❌ ERROR</strong></p>
+                            <p><strong>Problem:</strong> Trying to delete a stack variable</p>
+                            <p><strong>Explanation:</strong> <code>i</code> is a local variable on the stack. You can only delete memory allocated with <code>new</code>!</p>
+                            <p><strong>Fix:</strong> Remove this line entirely. Stack variables are automatically cleaned up.</p>
+                        </div>
+
+                        <div class="highlight-box">
+                            <h5>Line 13: <code>delete k;</code></h5>
+                            <p><strong>Status: ✅ OK (with a note)</strong></p>
+                            <p>This correctly deletes the single <code>int*</code> that was created with <code>new int*</code>. Use <code>delete</code> (not <code>delete[]</code>) for single objects.</p>
+                        </div>
+
+                        <div class="danger-box">
+                            <h5>Lines 14-15: <code>for (int z = 0; z < i; ++z) delete[] m;</code></h5>
+                            <p><strong>Status: ❌ ERROR</strong></p>
+                            <p><strong>Problem:</strong> Incorrect deallocation pattern</p>
+                            <p><strong>Explanation:</strong> This tries to delete the same array <code>m</code> multiple times!</p>
+                            <p><strong>Fix:</strong></p>
+                            <pre><code>for (int z = 0; z < i; ++z)
+    delete[] m[z];  // Delete each sub-array first
+delete[] m;         // Then delete the main array</code></pre>
+                        </div>
+                    </div>
+
+                    <h3>Exercise 2: Dynamic Memory Analysis</h3>
+
+                    <div class="code-example">
+                        <h4>Code to Analyze:</h4>
+                        <div class="code-block">
+                            <pre><code class="language-cpp">struct Object {
+    /* ... */
+};
+
+Object** createArray(int size) {
+    Object** objArr = new Object*[size];     // Line 6
+    for (int i = 0; i < size; i++) {
+        objArr[i] = new Object[(i+2)/2];     // Line 8
+    }
+    return objArr;
+}</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="quiz-box">
+                        <h4>Analysis Questions:</h4>
+
+                        <p><strong>Question 2.1:</strong> What is the dimensionality of the returned array?</p>
+                        <button class="solution-btn" onclick="toggleSolution('quiz8a')">Show Answer</button>
+                        <div class="solution-content" id="quiz8a" style="display: none;">
+                            <p><strong>Answer:</strong> <strong>2-dimensional</strong></p>
+                            <p>The function returns <code>Object**</code>, which is a pointer to an array of pointers. Each pointer points to an array of Objects.</p>
+                        </div>
+
+                        <p><strong>Question 2.2:</strong> Which best describes the array type?</p>
+                        <ul style="list-style-type: lower-alpha;">
+                            <li>Static array populated with static objects</li>
+                            <li>Static array populated with dynamic arrays</li>
+                            <li>Dynamic array populated with static objects</li>
+                            <li><strong>Dynamic array populated with dynamic arrays</strong></li>
+                        </ul>
+                        <button class="solution-btn" onclick="toggleSolution('quiz8b')">Show Answer</button>
+                        <div class="solution-content" id="quiz8b" style="display: none;">
+                            <p><strong>Answer: (h) Dynamic array populated with dynamic arrays</strong></p>
+                            <p><strong>Justification:</strong></p>
+                            <ul>
+                                <li><strong>Line 6:</strong> <code>new Object*[size]</code> creates a <strong>dynamic array</strong> of Object pointers</li>
+                                <li><strong>Line 8:</strong> <code>new Object[(i+2)/2]</code> creates <strong>dynamic arrays</strong> of Objects</li>
+                                <li>Result: A dynamic array where each element points to a dynamic array</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="code-example">
+                        <h4>Question 2.4: Deallocation Function</h4>
+                        <p>Write a function to properly deallocate the array created above:</p>
+                        <div class="code-block">
+                            <pre><code class="language-cpp">void deallocateArray(Object** array, int size) {
+    // Your implementation here
+}</code></pre>
+                        </div>
+                        <button class="solution-btn" onclick="toggleSolution('dealloc-solution')">Show Solution</button>
+                        <div class="solution-content" id="dealloc-solution" style="display: none;">
+                            <div class="code-block">
+                                <pre><code class="language-cpp">void deallocateArray(Object** array, int size) {
+    // Step 1: Check for NULL pointer to prevent crashes
+    if (array == NULL) {
+        return;  // Nothing to deallocate
+    }
+
+    // Step 2: Deallocate each dynamic array (each row)
+    for (int i = 0; i < size; i++) {
+        if (array[i] != NULL) {  // Additional NULL check for safety
+            delete[] array[i];   // Delete the Object array
+            array[i] = NULL;     // Prevent dangling pointer
+        }
+    }
+
+    // Step 3: Deallocate the array of pointers
+    delete[] array;
+
+    // Note: We can't set the original pointer to NULL here
+    // because we're working with a copy of the pointer
+}</code></pre>
+                            </div>
+                            <p><strong>Key Points:</strong></p>
+                            <ul>
+                                <li><strong>NULL checks:</strong> Prevent crashes from invalid pointers</li>
+                                <li><strong>Order matters:</strong> Delete individual arrays before the array of pointers</li>
+                                <li><strong>Correct operators:</strong> Use <code>delete[]</code> for arrays</li>
+                                <li><strong>Safety:</strong> Set individual pointers to NULL after deletion</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Practice Problems -->
+            <section class="practice-section" id="practice">
+                <h2>Practice Problems</h2>
+
+                <div class="practice-problem">
+                    <h4>Problem 1: Memory Management Detective</h4>
+                    <p>Find and fix all memory management errors in this code:</p>
+
+                    <div class="code-block">
+                        <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int* createMemoryProblem() {
+    int localNum = 42;
+    int* ptr1 = new int(100);
+    int* ptr2 = ptr1;
+
+    delete ptr1;
+    cout << *ptr2 << endl;  // Problem?
+
+    return &localNum;       // Problem?
+}
+
+int main() {
+    int* result = createMemoryProblem();
+    delete result;          // Problem?
+    return 0;
+}</code></pre>
+                    </div>
+
+                    <div class="solution-toggle">
+                        <button class="solution-btn" onclick="toggleSolution('solution1')">Show Solution</button>
+                        <div class="solution-content" id="solution1" style="display: none;">
+                            <div class="code-block">
+                                <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int* createMemoryProblem() {
+    // Fixed version:
+    int* ptr1 = new int(100);
+    int* ptr2 = new int(*ptr1);  // Deep copy instead of shallow copy
+
+    delete ptr1;
+    ptr1 = NULL;
+    cout << *ptr2 << endl;       // Safe now - ptr2 has its own memory
+
+    // Return dynamic memory instead of local variable address
+    int* result = new int(42);
+    delete ptr2;  // Clean up ptr2 before returning
+    ptr2 = NULL;
+
+    return result;  // Safe - returning pointer to dynamic memory
+}
+
+int main() {
+    int* result = createMemoryProblem();
+    cout << "Result: " << *result << endl;
+    delete result;  // Now safe to delete
+    result = NULL;
+    return 0;
+}</code></pre>
+                            </div>
+                            <p><strong>Problems Fixed:</strong></p>
+                            <ul>
+                                <li><strong>Dangling pointer:</strong> <code>ptr2</code> was pointing to deleted memory</li>
+                                <li><strong>Returning local address:</strong> Can't return address of stack variable</li>
+                                <li><strong>Incorrect delete:</strong> Can't delete stack variable in main</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="practice-problem">
+                    <h4>Problem 2: Dynamic Matrix Creation</h4>
+                    <p>Create a function that creates a dynamic 2D matrix and fills it with the multiplication table:</p>
+
+                    <div class="code-block">
+                        <pre><code class="language-cpp">// Create a function with this signature:
+int** createMultiplicationTable(int size);
+
+// The matrix should contain:
+// [1][2][3]
+// [2][4][6]
+// [3][6][9]
+// etc.</code></pre>
+                    </div>
+
+                    <div class="solution-toggle">
+                        <button class="solution-btn" onclick="toggleSolution('solution2')">Show Solution</button>
+                        <div class="solution-content" id="solution2" style="display: none;">
+                            <div class="code-block">
+                                <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int** createMultiplicationTable(int size) {
+    // Step 1: Create array of row pointers
+    int** table = new int*[size];
+
+    // Step 2: Create each row and fill with multiplication values
+    for (int i = 0; i < size; i++) {
+        table[i] = new int[size];  // Create row
+
+        for (int j = 0; j < size; j++) {
+            table[i][j] = (i + 1) * (j + 1);  // Multiplication table
+        }
+    }
+
+    return table;
+}
+
+void displayTable(int** table, int size) {
+    cout << "Multiplication Table:" << endl;
+    for (int i = 0; i < size; i++) {
+        for (int j = 0; j < size; j++) {
+            cout << table[i][j] << "\t";
+        }
+        cout << endl;
+    }
+}
+
+void deleteTable(int** table, int size) {
+    if (table == NULL) return;
+
+    // Delete each row
+    for (int i = 0; i < size; i++) {
+        delete[] table[i];
+    }
+
+    // Delete the array of pointers
+    delete[] table;
+}
+
+int main() {
+    int size = 5;
+    int** multiTable = createMultiplicationTable(size);
+
+    displayTable(multiTable, size);
+
+    deleteTable(multiTable, size);
+    multiTable = NULL;
+
+    return 0;
+}</code></pre>
+                            </div>
+                            <p><strong>Key Concepts Demonstrated:</strong></p>
+                            <ul>
+                                <li><strong>Dynamic 2D allocation:</strong> Create array of pointers, then arrays for each row</li>
+                                <li><strong>Proper initialization:</strong> Fill matrix with meaningful values</li>
+                                <li><strong>Memory cleanup:</strong> Delete in reverse order of creation</li>
+                                <li><strong>Modular design:</strong> Separate functions for creation, display, and cleanup</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="practice-problem">
+                    <h4>Problem 3: Deep Copy Implementation</h4>
+                    <p>Implement a function that creates a deep copy of a dynamic array:</p>
+
+                    <div class="code-block">
+                        <pre><code class="language-cpp">// Implement this function:
+int* deepCopyArray(int* original, int size);
+
+// Test it to prove the copy is independent</code></pre>
+                    </div>
+
+                    <div class="solution-toggle">
+                        <button class="solution-btn" onclick="toggleSolution('solution3')">Show Solution</button>
+                        <div class="solution-content" id="solution3" style="display: none;">
+                            <div class="code-block">
+                                <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int* deepCopyArray(int* original, int size) {
+    // Check for NULL input
+    if (original == NULL || size <= 0) {
+        return NULL;
+    }
+
+    // Create new array of the same size
+    int* copy = new int[size];
+
+    // Copy each element individually
+    for (int i = 0; i < size; i++) {
+        copy[i] = original[i];
+    }
+
+    return copy;
+}
+
+void displayArray(int* arr, int size, const char* name) {
+    cout << name << ": ";
+    for (int i = 0; i < size; i++) {
+        cout << arr[i] << " ";
+    }
+    cout << endl;
+}
+
+int main() {
+    // Create original array
+    int size = 5;
+    int* original = new int[size];
+
+    // Fill with values
+    for (int i = 0; i < size; i++) {
+        original[i] = i * 10;  // 0, 10, 20, 30, 40
+    }
+
+    cout << "=== Testing Deep Copy ===" << endl;
+    displayArray(original, size, "Original");
+
+    // Create deep copy
+    int* copy = deepCopyArray(original, size);
+    displayArray(copy, size, "Copy");
+
+    // Test independence - modify copy
+    cout << "\n=== Modifying Copy ===" << endl;
+    copy[0] = 999;
+    copy[2] = 777;
+
+    displayArray(original, size, "Original (should be unchanged)");
+    displayArray(copy, size, "Copy (should be modified)");
+
+    // Test independence - modify original
+    cout << "\n=== Modifying Original ===" << endl;
+    original[1] = 555;
+    original[4] = 333;
+
+    displayArray(original, size, "Original (should be modified)");
+    displayArray(copy, size, "Copy (should be unchanged from last step)");
+
+    // Cleanup
+    delete[] original;
+    delete[] copy;
+    original = NULL;
+    copy = NULL;
+
+    cout << "\n✓ Deep copy test completed successfully!" << endl;
+
+    return 0;
+}</code></pre>
+                            </div>
+                            <p><strong>Key Concepts Demonstrated:</strong></p>
+                            <ul>
+                                <li><strong>Deep copy:</strong> Creates completely independent copy of data</li>
+                                <li><strong>Input validation:</strong> Check for NULL and invalid size</li>
+                                <li><strong>Independence test:</strong> Prove modifications don't affect each other</li>
+                                <li><strong>Memory safety:</strong> Both copies can be safely deleted independently</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Summary -->
+            <section class="summary-section" id="summary">
+                <h2>Summary</h2>
+                <div class="summary-box">
+                    <h4>Key Takeaways</h4>
+                    <ul>
+                        <li><strong>Memory Management:</strong> Understanding stack vs heap is crucial for effective C++ programming</li>
+                        <li><strong>Dynamic Memory:</strong> Use <code>new</code> and <code>delete</code> for runtime memory allocation, always pair them correctly</li>
+                        <li><strong>Pointer Safety:</strong> Initialize pointers, check for NULL, and set to NULL after deletion</li>
+                        <li><strong>Array Allocation:</strong> Dynamic arrays provide flexibility but require careful memory management</li>
+                        <li><strong>Multi-dimensional Arrays:</strong> Understand the pointer-to-pointer structure and proper deallocation order</li>
+                        <li><strong>Copy Strategies:</strong> Know when to use shallow vs deep copy based on your needs</li>
+                        <li><strong>Function Parameters:</strong> Choose the right parameter passing method for your use case</li>
+                        <li><strong>Error Prevention:</strong> Common mistakes include memory leaks, dangling pointers, and type mismatches</li>
+                    </ul>
+
+                    <div class="highlight-box">
+                        <h4>Golden Rules of Memory Management</h4>
+                        <ol>
+                            <li><strong>Every <code>new</code> needs a <code>delete</code></strong></li>
+                            <li><strong>Every <code>new[]</code> needs a <code>delete[]</code></strong></li>
+                            <li><strong>Set pointers to NULL after deletion</strong></li>
+                            <li><strong>Never delete stack variables</strong></li>
+                            <li><strong>Always initialize pointers before use</strong></li>
+                            <li><strong>Check for NULL before dereferencing</strong></li>
+                            <li><strong>Deallocate multi-dimensional arrays in reverse order</strong></li>
+                        </ol>
+                    </div>
+
+                    <div class="next-day">
+                        <h4>Coming Up Next</h4>
+                        <p>In Day 3, we'll explore <strong>Classes and Objects</strong> and learn about encapsulation, constructors, destructors, and how to apply our pointer knowledge to object-oriented programming. We'll see how proper memory management becomes even more critical when dealing with class instances and member variables.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Navigation -->
+            <section class="day-navigation">
+                <div class="nav-buttons">
+                    <a href="quiz.html" class="nav-btn quiz-btn">📝 Take Quiz</a>
+                    <a href="exercises.html" class="nav-btn exercise-btn">💻 Practice Exercises</a>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h4>Swift Tuition</h4>
+                    <p>Professional programming education and tutoring services</p>
+                </div>
+                <div class="footer-contact">
+                    <h5>Get in Touch</h5>
+                    <p>📧 admin@swifttuition.co.za</p>
+                    <p>📱 +27 73 499 6948</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Swift Tuition. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../COS110_Template/assets/js/main.js"></script>
+</body>
+</html>
