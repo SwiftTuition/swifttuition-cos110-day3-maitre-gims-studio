@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swift Tuition's COS 110 - Day 2 Quiz: Dynamic Memory & Pointers</title>
+    <link rel="stylesheet" href="../COS110_Template/assets/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .quiz-container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .quiz-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .quiz-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .control-group {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .quiz-btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2563eb;
+        }
+
+        .btn-secondary {
+            background: #6b7280;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #4b5563;
+        }
+
+        .btn-success {
+            background: #10b981;
+            color: white;
+        }
+
+        .btn-danger {
+            background: #ef4444;
+            color: white;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 4px;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #10b981, #059669);
+            transition: width 0.3s ease;
+            width: 0%;
+        }
+
+        .stats-display {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: #f8fafc;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: #64748b;
+            margin-top: 0.25rem;
+        }
+
+        .question-card {
+            background: #ffffff;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            transition: border-color 0.2s ease;
+        }
+
+        .question-card.correct {
+            border-color: #10b981;
+            background: #f0fdf4;
+        }
+
+        .question-card.incorrect {
+            border-color: #ef4444;
+            background: #fef2f2;
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .question-number {
+            font-size: 0.875rem;
+            color: #6b7280;
+            font-weight: 500;
+        }
+
+        .question-type {
+            background: #3b82f6;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .question-type.true-false { background: #8b5cf6; }
+        .question-type.multiple-choice { background: #f59e0b; }
+        .question-type.fill-gap { background: #06b6d4; }
+
+        .question-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            color: #1e293b;
+        }
+
+        .code-snippet {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 8px;
+            font-family: 'Fira Code', 'Monaco', 'Menlo', monospace;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin: 1rem 0;
+            overflow-x: auto;
+            border-left: 4px solid #3b82f6;
+        }
+
+        /* C++ Syntax Highlighting */
+        .code-snippet .keyword {
+            color: #c792ea;
+            font-weight: 600;
+        }
+
+        .code-snippet .type {
+            color: #82aaff;
+            font-weight: 500;
+        }
+
+        .code-snippet .function {
+            color: #ffcb6b;
+        }
+
+        .code-snippet .string {
+            color: #c3e88d;
+        }
+
+        .code-snippet .number {
+            color: #f78c6c;
+        }
+
+        .code-snippet .comment {
+            color: #546e7a;
+            font-style: italic;
+        }
+
+        .code-snippet .operator {
+            color: #89ddff;
+        }
+
+        .code-snippet .preprocessor {
+            color: #ffcb6b;
+        }
+
+        /* Inline code in questions */
+        code {
+            background: #374151;
+            color: #f9fafb;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-family: 'Fira Code', 'Monaco', 'Menlo', monospace;
+            font-size: 0.9em;
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            background: #f8fafc;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .option:hover {
+            background: #f1f5f9;
+            border-color: #cbd5e1;
+        }
+
+        .option.selected {
+            background: #dbeafe;
+            border-color: #3b82f6;
+        }
+
+        .option.correct {
+            background: #dcfce7;
+            border-color: #16a34a;
+        }
+
+        .option.incorrect {
+            background: #fee2e2;
+            border-color: #dc2626;
+        }
+
+        .option input[type="radio"] {
+            margin-right: 0.75rem;
+            transform: scale(1.2);
+        }
+
+        .fill-input {
+            display: inline-block;
+            min-width: 150px;
+            padding: 0.5rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 1rem;
+            margin: 0 0.25rem;
+        }
+
+        .fill-input.correct {
+            border-color: #16a34a;
+            background: #dcfce7;
+        }
+
+        .fill-input.incorrect {
+            border-color: #dc2626;
+            background: #fee2e2;
+        }
+
+        .feedback {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 4px solid;
+            display: none;
+        }
+
+        .feedback.correct {
+            background: #f0fdf4;
+            border-color: #16a34a;
+            color: #15803d;
+        }
+
+        .feedback.incorrect {
+            background: #fef2f2;
+            border-color: #dc2626;
+            color: #dc2626;
+        }
+
+        .feedback.visible {
+            display: block;
+        }
+
+        .answer-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .quiz-completion {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border-radius: 12px;
+            display: none;
+        }
+
+        .completion-score {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 1rem;
+        }
+
+        .completion-message {
+            font-size: 1.2rem;
+            color: #475569;
+            margin-bottom: 2rem;
+        }
+
+        .topic-breakdown {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .topic-score {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .topic-name {
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+
+        .topic-percentage {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #3b82f6;
+        }
+
+        .filter-controls {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-select {
+            padding: 0.5rem;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 0.875rem;
+        }
+
+        @media (max-width: 768px) {
+            .quiz-container {
+                margin: 1rem;
+                padding: 1rem;
+            }
+
+            .quiz-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .control-group {
+                justify-content: center;
+            }
+
+            .stats-display {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .question-card {
+                padding: 1rem;
+            }
+
+            .answer-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <img src="https://ezycourse.b-cdn.net/4009/cmfq4efvr0496dp9nbr9nfago.png" alt="Swift Tuition">
+            <div>
+                <h2>Swift Tuition</h2>
+                <p class="subtitle">Day 2: Interactive Quiz</p>
+            </div>
+        </div>
+
+        <nav>
+            <ul class="sidebar-nav">
+                <li><a href="index.html">📚 Learning Content</a></li>
+                <li><a href="quiz.html" class="active">🧪 Interactive Quiz</a></li>
+                <li><a href="support.html">🆘 Support Hub</a></li>
+                <li><a href="support.html#project">💻 Coding Project</a></li>
+                <li><a href="support.html#community">💬 Community</a></li>
+                <li><a href="support.html#ai-assistant">🤖 AI Assistant</a></li>
+            </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p><strong>Contact Us:</strong></p>
+            <p>📧 admin@swifttuition.co.za</p>
+            <p>📱 +27 73 499 6948</p>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <div class="quiz-container">
+        <!-- Quiz Header -->
+        <div class="quiz-header">
+            <h1>Day 2 Quiz: Dynamic Memory & Advanced Pointer Operations</h1>
+            <p>Test your understanding of pointers, dynamic memory, and advanced concepts</p>
+        </div>
+
+        <!-- Quiz Controls -->
+        <div class="quiz-controls">
+            <div class="control-group">
+                <button class="quiz-btn btn-primary" onclick="startQuiz()">Start Quiz</button>
+                <button class="quiz-btn btn-secondary" onclick="restartQuiz()">Restart Quiz</button>
+                <button class="quiz-btn btn-secondary" onclick="resetAnswer()" id="resetBtn" disabled>Reset Answer</button>
+            </div>
+            <div class="control-group">
+                <select class="filter-select" id="topicFilter" onchange="filterQuestions()">
+                    <option value="all">All Topics</option>
+                    <option value="memory">Memory Fundamentals</option>
+                    <option value="pointers">Basic Pointers</option>
+                    <option value="dynamic">Dynamic Memory</option>
+                    <option value="arrays">Dynamic Arrays</option>
+                    <option value="multidim">Multi-dimensional Arrays</option>
+                    <option value="copy">Shallow vs Deep Copy</option>
+                    <option value="functions">Functions & Pointers</option>
+                    <option value="analysis">Code Analysis</option>
+                </select>
+                <select class="filter-select" id="typeFilter" onchange="filterQuestions()">
+                    <option value="all">All Types</option>
+                    <option value="true-false">True/False</option>
+                    <option value="multiple-choice">Multiple Choice</option>
+                    <option value="fill-gap">Fill in the Gap</option>
+                </select>
+                <label>
+                    <input type="checkbox" id="randomizeCheck" onchange="toggleRandomize()"> Randomize
+                </label>
+            </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <!-- Stats Display -->
+        <div class="stats-display" id="statsDisplay">
+            <div class="stat-card">
+                <div class="stat-value" id="currentQuestion">0</div>
+                <div class="stat-label">Current Question</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="totalQuestions">0</div>
+                <div class="stat-label">Total Questions</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="correctAnswers">0</div>
+                <div class="stat-label">Correct</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="incorrectAnswers">0</div>
+                <div class="stat-label">Incorrect</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="scorePercentage">0%</div>
+                <div class="stat-label">Score</div>
+            </div>
+        </div>
+
+        <!-- Question Container -->
+        <div id="questionContainer">
+            <div class="question-card" id="questionCard" style="display: none;">
+                <div class="question-header">
+                    <span class="question-number" id="questionNumber">Question 1 of 150</span>
+                    <span class="question-type" id="questionType">Multiple Choice</span>
+                </div>
+                <div class="question-text" id="questionText">
+                    Question will appear here...
+                </div>
+                <div class="options-container" id="optionsContainer">
+                    <!-- Options will be dynamically generated here -->
+                </div>
+                <div class="feedback" id="feedback">
+                    <div id="feedbackText"></div>
+                </div>
+                <div class="answer-actions">
+                    <button class="quiz-btn btn-primary" onclick="submitAnswer()" id="submitBtn" disabled>Submit Answer</button>
+                    <button class="quiz-btn btn-secondary" onclick="nextQuestion()" id="nextBtn" style="display: none;">Next Question</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Completion Screen -->
+        <div class="quiz-completion" id="completionScreen">
+            <div class="completion-score" id="finalScore">85%</div>
+            <div class="completion-message" id="completionMessage">
+                Congratulations! You've completed the Day 2 Quiz.
+            </div>
+            <div class="topic-breakdown" id="topicBreakdown">
+                <!-- Topic scores will be generated here -->
+            </div>
+            <div class="control-group">
+                <button class="quiz-btn btn-primary" onclick="restartQuiz()">Take Quiz Again</button>
+                <a href="index.html" class="quiz-btn btn-secondary" style="text-decoration: none; display: inline-block;">Back to Lesson</a>
+            </div>
+        </div>
+
+        <!-- Welcome Screen -->
+        <div id="welcomeScreen">
+            <div style="text-align: center; padding: 2rem;">
+                <h2>Welcome to the Day 2 Quiz!</h2>
+                <p style="margin: 1rem 0; color: #64748b; max-width: 600px; margin-left: auto; margin-right: auto;">
+                    This comprehensive quiz contains 150+ questions covering all aspects of dynamic memory management and pointer operations.
+                    You'll encounter three types of questions: True/False, Multiple Choice, and Fill in the Gap.
+                </p>
+                <div style="background: #f8fafc; padding: 1.5rem; border-radius: 8px; margin: 2rem 0; border-left: 4px solid #3b82f6;">
+                    <h4 style="margin: 0 0 1rem 0; color: #1e293b;">Quiz Features:</h4>
+                    <ul style="text-align: left; color: #475569; max-width: 500px; margin: 0 auto;">
+                        <li>Immediate feedback after each answer</li>
+                        <li>Detailed explanations for every question</li>
+                        <li>Progress tracking and scoring</li>
+                        <li>Topic-based filtering options</li>
+                        <li>Restart and reset functionality</li>
+                        <li>Randomization option</li>
+                    </ul>
+                </div>
+                <button class="quiz-btn btn-primary" onclick="startQuiz()" style="padding: 1rem 2rem; font-size: 1.1rem;">
+                    Start Quiz
+                </button>
+            </div>
+        </div>
+    </div>
+    </main>
+
+    <!-- Load Quiz Data and Engine -->
+    <script src="quiz-data-day2.js"></script>
+    <script src="quiz-engine-day2.js"></script>
+</body>
+</html>

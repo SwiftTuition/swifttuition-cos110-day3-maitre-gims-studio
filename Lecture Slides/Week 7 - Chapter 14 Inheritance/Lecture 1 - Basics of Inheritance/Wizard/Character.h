@@ -1,0 +1,23 @@
+#ifndef CHARACTER_H
+#define CHARACTER_H
+#include <iostream>
+using namespace std;
+
+class Character {
+	
+ public:
+	Character(string, int=100, bool=true);
+	~Character();
+	int getHealth();
+	void setHealth(int);
+	string getName();
+	bool isDead();
+	bool isFriendly();
+ 
+ protected:
+	string name;
+	int health;
+	bool friendly;
+};
+ 
+#endif

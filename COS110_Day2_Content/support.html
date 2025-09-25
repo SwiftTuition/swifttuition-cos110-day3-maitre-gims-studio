@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swift Tuition's COS 110 - Day 2 Support Hub</title>
+    <link rel="stylesheet" href="../COS110_Template/assets/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .support-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .support-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .support-section {
+            margin-bottom: 3rem;
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .support-section h2 {
+            color: #1e40af;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .video-container {
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .video-placeholder {
+            background: #f8fafc;
+            border: 2px dashed #cbd5e1;
+            border-radius: 12px;
+            padding: 3rem;
+            margin: 1rem 0;
+        }
+
+        .quick-start-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .quick-start-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1.5rem;
+        }
+
+        .quick-start-card h3 {
+            color: #1e40af;
+            margin-bottom: 1rem;
+        }
+
+        .codespaces-btn {
+            display: inline-block;
+            background: #238636;
+            color: white;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            margin: 1rem 0;
+            transition: background-color 0.2s;
+        }
+
+        .codespaces-btn:hover {
+            background: #196127;
+            color: white;
+        }
+
+        .whatsapp-btn {
+            display: inline-block;
+            background: #25d366;
+            color: white;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            margin: 1rem 0;
+            transition: background-color 0.2s;
+        }
+
+        .whatsapp-btn:hover {
+            background: #128c7e;
+            color: white;
+        }
+
+        .faq-item {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+
+        .faq-question {
+            font-weight: 600;
+            color: #1e40af;
+            margin-bottom: 0.5rem;
+        }
+
+        .faq-answer {
+            color: #374151;
+        }
+
+        .command-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+
+        .command-table th,
+        .command-table td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .command-table th {
+            background: #f8fafc;
+            font-weight: 600;
+            color: #1e40af;
+        }
+
+        .command-table code {
+            background: #f1f5f9;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .contact-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .contact-card h3 {
+            color: #1e40af;
+            margin-bottom: 1rem;
+        }
+
+        .contact-btn {
+            display: inline-block;
+            background: #3b82f6;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            text-decoration: none;
+            border-radius: 6px;
+            margin: 0.5rem;
+            transition: background-color 0.2s;
+        }
+
+        .contact-btn:hover {
+            background: #2563eb;
+            color: white;
+        }
+
+        .warning-box {
+            background: #fef3cd;
+            border: 1px solid #fbbf24;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .success-box {
+            background: #dcfce7;
+            border: 1px solid #22c55e;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <img src="https://ezycourse.b-cdn.net/4009/cmfq4efvr0496dp9nbr9nfago.png" alt="Swift Tuition">
+            <div>
+                <h2>Swift Tuition</h2>
+                <p class="subtitle">Day 2: Support Hub</p>
+            </div>
+        </div>
+
+        <nav>
+            <ul class="sidebar-nav">
+                <li><a href="index.html">📚 Learning Content</a></li>
+                <li><a href="quiz.html">🧪 Interactive Quiz</a></li>
+                <li><a href="#project">💻 Coding Project</a></li>
+                <li><a href="support.html" class="active">🆘 Support Hub</a></li>
+                <li><a href="#video-intro">🎬 Video Tutorial</a></li>
+                <li><a href="#quick-start">🚀 Quick Start</a></li>
+                <li><a href="#community">💬 Community</a></li>
+                <li><a href="#faq">❓ FAQ</a></li>
+                <li><a href="#ai-assistant">🤖 AI Assistant</a></li>
+                <li><a href="#testing">📋 Testing Guide</a></li>
+                <li><a href="#contact">📞 Contact Us</a></li>
+            </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p><strong>Contact Us:</strong></p>
+            <p>📧 admin@swifttuition.co.za</p>
+            <p>📱 +27 73 499 6948</p>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <div class="support-container">
+            <header class="support-header">
+                <h1>🍭 Day 2 Support Hub</h1>
+                <h2>The Great Yorozuya Memory Management Crisis</h2>
+                <p>Your complete guide to conquering C++ memory management with style!</p>
+            </header>
+
+            <!-- Video Introduction -->
+            <section class="support-section" id="video-intro">
+                <h2>🎬 Getting Started Video</h2>
+                <div class="video-container">
+                    <div class="video-placeholder">
+                        <h3>📹 Day 2 Project Introduction</h3>
+                        <p>Complete video tutorial coming soon!</p>
+                        <p><em>This will be a YouTube embed showing project overview and setup</em></p>
+                        <!-- Placeholder for YouTube embed -->
+                        <!-- <iframe width="560" height="315" src="https://www.youtube.com/embed/VIDEO_ID_HERE" ... ></iframe> -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Start -->
+            <section class="support-section" id="quick-start">
+                <h2>🚀 Quick Start Guide</h2>
+
+                <div class="quick-start-grid">
+                    <div class="quick-start-card">
+                        <h3>Step 1: Launch Environment</h3>
+                        <p>Click the button below for instant setup:</p>
+                        <a href="https://codespaces.new/SwiftTuition/cos110-day2-memory-management" class="codespaces-btn" target="_blank">🚀 Open in GitHub Codespaces</a>
+                    </div>
+
+                    <div class="quick-start-card">
+                        <h3>Step 2: Understand the Mission</h3>
+                        <ul>
+                            <li>Read the <strong>Gintama story</strong> (it's actually helpful!)</li>
+                            <li>Review technical specs</li>
+                            <li>Examine starter code structure</li>
+                        </ul>
+                    </div>
+
+                    <div class="quick-start-card">
+                        <h3>Step 3: Start Coding</h3>
+                        <div class="warning-box">
+                            <strong>First Command:</strong><br>
+                            <code>make run</code><br>
+                            <em>Test your environment setup</em>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Community Support -->
+            <section class="support-section" id="community">
+                <h2>💬 Join the Community</h2>
+                <p>Connect with fellow students, get help, and collaborate on the 10-day programme!</p>
+
+                <div style="text-align: center; margin: 2rem 0;">
+                    <a href="https://chat.whatsapp.com/HH45aFDchGRByVpdIwHtsj" class="whatsapp-btn" target="_blank">
+                        💬 Join WhatsApp Group
+                    </a>
+                </div>
+
+                <div class="success-box">
+                    <strong>Group Benefits:</strong>
+                    <ul>
+                        <li>Peer support and collaboration</li>
+                        <li>Course announcements and updates</li>
+                        <li>Study coordination and tips</li>
+                        <li>Direct access to instructors</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- FAQ Section -->
+            <section class="support-section" id="faq">
+                <h2>❓ Common Issues & Solutions</h2>
+
+                <div class="faq-item">
+                    <div class="faq-question">🔧 My code won't compile - "undefined reference" errors</div>
+                    <div class="faq-answer">
+                        You haven't implemented all required methods yet. Check your <code>yorozuya.cpp</code> file for <code>TODO</code> comments and implement the missing functions.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">💾 Memory leak errors with Valgrind</div>
+                    <div class="faq-answer">
+                        Every <code>new</code> needs a corresponding <code>delete</code>. Check your destructor and ensure you're cleaning up all dynamic memory properly.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">💥 Segmentation fault when running</div>
+                    <div class="faq-answer">
+                        You're likely accessing uninitialized pointers. Make sure to initialize all pointers to <code>NULL</code> in your constructor.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">📋 My copy constructor isn't working</div>
+                    <div class="faq-answer">
+                        Are you doing a <strong>deep copy</strong>? You need to allocate new memory and copy the data, not just copy pointers.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">📈 Program crashes when adding many clients</div>
+                    <div class="faq-answer">
+                        Implement the <code>resizeClientArrays()</code> method to handle capacity expansion when you exceed the initial limit.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">🎌 I don't understand the Gintama references</div>
+                    <div class="faq-answer">
+                        Don't worry! The humor is just for fun. Focus on the technical requirements in the instructions document.
+                    </div>
+                </div>
+            </section>
+
+            <!-- AI Assistant -->
+            <section class="support-section" id="ai-assistant">
+                <h2>🤖 AI Assistant Setup (For Dummies Guide)</h2>
+
+                <div class="warning-box">
+                    <strong>Note:</strong> We'll do a deeper dive into AI-assisted programming on Day 10!
+                </div>
+
+                <h3>🚀 Quick Setup (The Really Easy Way)</h3>
+
+                <div class="quick-start-grid">
+                    <div class="quick-start-card">
+                        <h4>1. Run Setup Script</h4>
+                        <code>./scripts/setup_gemini.sh</code>
+                    </div>
+
+                    <div class="quick-start-card">
+                        <h4>2. Get Free API Key</h4>
+                        <p>Visit: <a href="https://makersuite.google.com/app/apikey" target="_blank" rel="noopener">Google AI Studio</a></p>
+                        <p>Sign in → Create API Key → Copy it</p>
+                    </div>
+
+                    <div class="quick-start-card">
+                        <h4>3. Set Your Key</h4>
+                        <code>export GEMINI_API_KEY=your_key_here</code>
+                    </div>
+
+                    <div class="quick-start-card">
+                        <h4>4. Ask for Help</h4>
+                        <code>gemini-cli "My code crashes when I create an object"</code>
+                    </div>
+                </div>
+
+                <h3>🎓 What the AI Assistant Does</h3>
+                <ul>
+                    <li><strong>Guides you</strong> toward solutions (doesn't give direct answers)</li>
+                    <li><strong>Explains concepts</strong> you don't understand</li>
+                    <li><strong>Helps debug</strong> your specific errors</li>
+                    <li><strong>Teaches</strong> proper C++ practices</li>
+                </ul>
+
+                <div class="warning-box">
+                    <strong>Important:</strong> The AI helps you <em>learn</em>, not cheat. It explains <em>why</em> things work, not just <em>how</em>. Use it when you're stuck, not as a shortcut!
+                </div>
+            </section>
+
+            <!-- Testing Commands -->
+            <section class="support-section" id="testing">
+                <h2>📋 Testing Commands Reference</h2>
+
+                <table class="command-table">
+                    <thead>
+                        <tr>
+                            <th>Command</th>
+                            <th>Purpose</th>
+                            <th>Points</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>make run</code></td>
+                            <td>Compile and run your program</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td><code>make check-basic</code></td>
+                            <td>Test core functionality</td>
+                            <td>40%</td>
+                        </tr>
+                        <tr>
+                            <td><code>make check-edge</code></td>
+                            <td>Test edge cases & error handling</td>
+                            <td>30%</td>
+                        </tr>
+                        <tr>
+                            <td><code>make check-memory</code></td>
+                            <td>Valgrind memory leak detection</td>
+                            <td>20%</td>
+                        </tr>
+                        <tr>
+                            <td><code>make check-full</code></td>
+                            <td>Complete test suite</td>
+                            <td>100%</td>
+                        </tr>
+                        <tr>
+                            <td><code>make clean</code></td>
+                            <td>Clean up build files</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td><code>make help</code></td>
+                            <td>Show all available commands</td>
+                            <td>-</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="success-box">
+                    <strong>Pro Testing Tips:</strong>
+                    <ul>
+                        <li>✅ Start with <code>make check-basic</code> and get that passing first</li>
+                        <li>⚠️ Fix compilation errors before worrying about test failures</li>
+                        <li>🧠 Use <code>make check-memory</code> frequently - memory leaks are sneaky</li>
+                        <li>🎯 Aim for 100% on <code>make check-full</code> before submission</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Complete Video Tutorial -->
+            <section class="support-section">
+                <h2>📺 Complete Video Tutorial</h2>
+                <div class="video-container">
+                    <div class="video-placeholder">
+                        <h3>📹 Day 2 Complete Project Walkthrough</h3>
+                        <p>Step-by-step implementation guide coming soon!</p>
+                        <p><em>This will show complete solution implementation and explanation</em></p>
+                        <!-- Placeholder for YouTube embed -->
+                        <!-- <iframe width="560" height="315" src="https://www.youtube.com/embed/VIDEO_ID_HERE" ... ></iframe> -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Information -->
+            <section class="support-section" id="contact">
+                <h2>📞 Get Additional Help</h2>
+
+                <div class="contact-grid">
+                    <div class="contact-card">
+                        <h3>🐛 Technical Issues</h3>
+                        <p>Found a bug or have suggestions for improvement?</p>
+                        <a href="mailto:christian@swifttuition.co.za?subject=COS110%20Day%202%20Bug%20Report&body=Please%20describe%20the%20issue%20you%20encountered:"
+                           class="contact-btn" target="_blank">📧 Report Bug/Suggestion</a>
+                        <p><small>Please include error messages and screenshots</small></p>
+                    </div>
+
+                    <div class="contact-card">
+                        <h3>📚 Course Questions</h3>
+                        <p>Need help with course content or Swift Tuition?</p>
+                        <a href="mailto:admin@swifttuition.co.za?subject=COS110%20Course%20Question"
+                           class="contact-btn" target="_blank">📧 Course Admin</a>
+                        <a href="https://wa.me/27734996948?text=Hi,%20I%20have%20a%20question%20about%20the%20COS110%20course"
+                           class="contact-btn" style="background: #25d366;" target="_blank">📱 WhatsApp Business</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Project Link -->
+            <section class="support-section" id="project">
+                <h2>💻 Coding Project Access</h2>
+                <p>Ready to tackle the Yorozuya Memory Management Crisis?</p>
+
+                <div style="text-align: center; margin: 2rem 0;">
+                    <a href="https://codespaces.new/SwiftTuition/cos110-day2-memory-management" class="codespaces-btn" style="font-size: 1.2rem; padding: 1.5rem 3rem;" target="_blank">
+                        🚀 Launch Coding Project
+                    </a>
+                </div>
+
+                <div class="success-box">
+                    <strong>Project Repository:</strong> <a href="https://github.com/SwiftTuition/cos110-day2-memory-management" target="_blank" rel="noopener">https://github.com/SwiftTuition/cos110-day2-memory-management</a>
+                </div>
+            </section>
+
+            <!-- Final Reminders -->
+            <section class="support-section">
+                <h2>🎌 Final Reminders</h2>
+
+                <div class="success-box">
+                    <h3>The Yorozuya Way:</h3>
+                    <ul>
+                        <li><strong>Gintoki's Wisdom:</strong> "Even if it's difficult, you still gotta do the work yourself!"</li>
+                        <li><strong>Shinpachi's Advice:</strong> "Understanding beats memorization every time!"</li>
+                        <li><strong>Kagura's Motivation:</strong> "Code with the intensity of protecting your last sukonbu!"</li>
+                    </ul>
+                </div>
+
+                <h3>✅ Success Checklist:</h3>
+                <ul>
+                    <li>☐ Read the story (it's actually educational)</li>
+                    <li>☐ Understand the memory management concepts</li>
+                    <li>☐ Implement one feature at a time</li>
+                    <li>☐ Test frequently with <code>make</code> commands</li>
+                    <li>☐ Use the AI assistant when stuck</li>
+                    <li>☐ Ask for help in the WhatsApp group</li>
+                    <li>☐ Don't give up - memory management is tough but learnable!</li>
+                </ul>
+            </section>
+        </div>
+    </main>
+</body>
+</html>
